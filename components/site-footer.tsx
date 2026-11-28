@@ -75,10 +75,22 @@ export function SiteFooter() {
             </div>
             <div className="order-2 flex flex-wrap items-center gap-x-5 gap-y-2 sm:order-0">
               <span>© {new Date().getFullYear()} Vardelab</span>
-              <span>Piloto independiente</span>
             </div>
           </div>
-          <span className="order-3 flex shrink-0 items-center gap-1 justify-self-end sm:order-0 sm:self-auto sm:gap-2 sm:justify-self-auto">
+          <span className="order-3 col-span-2 flex shrink-0 items-center justify-end gap-3 whitespace-nowrap sm:order-0 sm:col-auto sm:justify-normal sm:self-auto">
+            <span className="inline-flex items-center gap-1.5">
+              Desarrollado por
+              <a
+                href="https://kerveno.cl"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-2.5 py-1 text-white/60 transition-colors hover:border-white/30 hover:text-white"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/brand/kerveno-mark-white.svg" alt="" aria-hidden className="h-3 w-auto" />
+                Kerveno
+              </a>
+            </span>
             <a
               href="https://github.com/wDEVil5"
               target="_blank"
