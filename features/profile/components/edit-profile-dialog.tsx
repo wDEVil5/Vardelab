@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Modal } from "@/components/ui/modal";
 import { buttonClasses } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ProfileForm } from "./profile-form";
+import { ABRIR_EDITAR_PERFIL } from "./profile-missing-chips";
 import type { MyProfile } from "@/features/profile/queries";
 
 /**
@@ -14,6 +15,14 @@ import type { MyProfile } from "@/features/profile/queries";
  */
 export function EditProfileDialog({ profile }: { profile: MyProfile }) {
   const [open, setOpen] = useState(false);
+
+  // Los chips de "Te falta" (otro componente) abren este modal con un evento,
+  // en vez de subir el estado `open` a la página.
+  useEffect(() => {
+    const abrir = () => setOpen(true);
+    window.addEventListener(ABRIR_EDITAR_PERFIL, abrir);
+    return () => window.removeEventListener(ABRIR_EDITAR_PERFIL, abrir);
+  }, []);
 
   return (
     <>
