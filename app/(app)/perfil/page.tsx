@@ -16,6 +16,7 @@ import {
 import { setProfileVisibility } from "@/features/profile/actions";
 import { VisibilityToggle } from "@/features/profile/components/visibility-toggle";
 import { ProfileCompletionStatus } from "@/features/profile/components/profile-completion-bar";
+import { ProfileMissingChips } from "@/features/profile/components/profile-missing-chips";
 import { AvatarPicker } from "@/features/profile/components/avatar-picker";
 import { PerfilIconSvg, type PerfilIcon } from "@/features/profile/components/profile-icons";
 import { getActiveSkills } from "@/features/skills/queries";
@@ -45,6 +46,21 @@ const ENLACE_LABEL: Record<keyof ProfileLinks, string> = {
 function iniciales(nombre: string | null): string {
   const partes = (nombre ?? "").trim().split(/\s+/).slice(0, 2);
   return partes.map((p) => p[0]?.toUpperCase() ?? "").join("") || "?";
+}
+
+// URL abreviada para mostrar: sin protocolo, sin "www." y sin "/" final
+// ("https://www.github.com/ana/" -> "github.com/ana"). El href sigue siendo la
+// URL completa; esto es solo el texto visible. Si no parsea como URL, se
+// muestra tal cual.
+function urlCorta(url: string): string {
+  try {
+    const u = new URL(url);
+    const host = u.hostname.replace(/^www\./, "");
+    const ruta = u.pathname === "/" ? "" : u.pathname.replace(/\/$/, "");
+    return host + ruta;
+  } catch {
+    return url;
+  }
 }
 
 // Campo de solo lectura: ícono en círculo + etiqueta + valor (o un guion si
@@ -195,11 +211,13 @@ export default async function PerfilPage({ searchParams }: PageProps) {
           antes eran dos tarjetas blancas casi idénticas una sobre otra. */}
       <section className="mt-6 rounded-2xl border border-border bg-white p-6">
         <div className="flex flex-wrap items-start gap-4">
-          <AvatarPicker
-            avatarUrl={profile.avatar_url}
-            iniciales={iniciales(profile.nombre)}
-            presets={avatarPresets}
-          />
+          <div id="foto-perfil">
+            <AvatarPicker
+              avatarUrl={profile.avatar_url}
+              iniciales={iniciales(profile.nombre)}
+              presets={avatarPresets}
+            />
+          </div>
           <div className="min-w-0 flex-1">
             {/* El botón de editar va junto al nombre, no anclado en la
                 esquina de la tarjeta: antes dejaba un vacío enorme en el
@@ -226,11 +244,7 @@ export default async function PerfilPage({ searchParams }: PageProps) {
             <span className="text-xs font-medium uppercase tracking-wide text-muted">
               Te falta
             </span>
-            {faltan.map((f) => (
-              <Badge key={f} tone="outline">
-                {f}
-              </Badge>
-            ))}
+            <ProfileMissingChips faltan={faltan} />
           </div>
         )}
 
@@ -253,7 +267,7 @@ export default async function PerfilPage({ searchParams }: PageProps) {
               href={`/u/${profile.id}`}
               className="text-sm font-medium text-electric hover:underline"
             >
-              {esPublico ? "Ver perfil público" : "Ver mi perfil"}
+              {esPublico ? "Ver perfil público" : "Vista previa de tu perfil"}
             </Link>
             <VisibilityToggle checked={esPublico} action={setProfileVisibility} />
           </div>
@@ -299,7 +313,7 @@ export default async function PerfilPage({ searchParams }: PageProps) {
                           >
                             {ENLACE_LABEL[e.k]}
                           </a>
-                          <span className="text-muted"> · {e.url}</span>
+                          <span className="break-all text-muted"> · {urlCorta(e.url!)}</span>
                         </li>
                       ))}
                     </ul>
@@ -314,7 +328,10 @@ export default async function PerfilPage({ searchParams }: PageProps) {
 
         {/* Bloque derecho: habilidades y portafolio apilados. */}
         <div className="flex flex-col gap-4">
-          <section className="rounded-2xl border border-border bg-white p-6">
+          <section
+            id="habilidades"
+            className="scroll-mt-6 rounded-2xl border border-border bg-white p-6"
+          >
             <SectionTitle
               icon="habilidades"
               titulo="Habilidades"
@@ -335,21 +352,27 @@ export default async function PerfilPage({ searchParams }: PageProps) {
               <PortfolioEditor items={portfolio} projects={projectOptions} />
             </div>
           </section>
-
-          <section className="rounded-2xl border border-border bg-white p-6">
-            <SectionTitle
-              icon="seguridad"
-              titulo="Seguridad"
-              descripcion="Cambia la contraseña o el correo con el que ingresas a tu cuenta."
-            />
-            <div className="mt-4 flex flex-wrap gap-2">
-              <ChangePasswordDialog />
-              <ChangeEmailDialog currentEmail={user.email} />
-            </div>
-          </section>
-
-          <DeleteAccountDialog rol="estudiante" />
         </div>
+      </div>
+
+      {/* Cuenta: seguridad y eliminar, en una fila propia al final. Antes
+          iban al fondo de la columna derecha, debajo del portafolio (que
+          puede ser largo): en móvil quedaban muy lejos y en escritorio
+          mezcladas con el contenido del perfil, siendo ajustes de cuenta. */}
+      <div className="mt-4 grid items-start gap-4 lg:grid-cols-2">
+        <section className="rounded-2xl border border-border bg-white p-6">
+          <SectionTitle
+            icon="seguridad"
+            titulo="Seguridad"
+            descripcion="Cambia la contraseña o el correo con el que ingresas a tu cuenta."
+          />
+          <div className="mt-4 flex flex-wrap gap-2">
+            <ChangePasswordDialog />
+            <ChangeEmailDialog currentEmail={user.email} />
+          </div>
+        </section>
+
+        <DeleteAccountDialog rol="estudiante" />
       </div>
     </div>
   );
