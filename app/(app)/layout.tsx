@@ -105,6 +105,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
       ? ([
           { href: "/moderacion", label: "Moderación", icon: "moderacion" },
           { href: "/moderacion/reportes", label: "Reportes", icon: "reportes" },
+          { href: "/moderacion/portafolio", label: "Portafolio", icon: "portafolio" },
           { href: "/leads", label: "Leads", icon: "leads" },
         ] as AppNavItem[])
       : []),

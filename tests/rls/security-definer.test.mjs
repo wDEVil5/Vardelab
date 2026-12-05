@@ -392,3 +392,40 @@ test('un moderador NO gana visibilidad sobre fichas privadas ajenas (solo puede 
   });
   assert.deepEqual(rows, []);
 });
+
+// --- portfolio_moderation_queue_page (M115) -----------------------------------
+//
+// Cola de moderación de portafolio: `security invoker` (sin `security
+// definer`), así que la RLS de `portfolio_items`/`profiles` ya existente
+// (M105/M1/M23) tiene que seguir aplicando tal cual, sin que esta función
+// abra un camino nuevo para ver lo que la RLS ya bloquea.
+
+test('portfolio_moderation_queue_page muestra una ficha oculta a un moderador', () => {
+  const rows = queryAs({
+    role: 'authenticated', userId: SEED.VALENTINA,
+    sql: `
+      insert into public.portfolio_items (id, profile_id, titulo, visibility, oculto_por_moderacion, oculto_motivo)
+        values ('${PORTFOLIO_ITEM_MOD}', '${SEED.VALENTINA}', 'Ficha oculta de prueba M115', 'publico', true, 'motivo de prueba');
+      set request.jwt.claim.sub = '${SEED.MARCOS}';
+      select id from public.portfolio_moderation_queue_page('Ficha oculta de prueba M115');
+    `,
+  });
+  assert.deepEqual(rows, [PORTFOLIO_ITEM_MOD]);
+});
+
+test('portfolio_moderation_queue_page no muestra una ficha oculta a un desconocido', () => {
+  const rows = queryAs({
+    role: 'authenticated', userId: SEED.VALENTINA,
+    sql: `
+      insert into public.portfolio_items (id, profile_id, titulo, visibility, oculto_por_moderacion, oculto_motivo)
+        values ('${PORTFOLIO_ITEM_MOD}', '${SEED.VALENTINA}', 'Ficha oculta de prueba M115', 'publico', true, 'motivo de prueba');
+      -- "Desconocido": auth.uid() = null (JWT claim vacío) — no cualquier
+      -- otro id del seed, que casi siempre resulta ser gestor de Valentina en
+      -- algún otro proyecto (M71) y vería la ficha por esa vía, ajena a esta
+      -- prueba (mismo cuidado que el test de M105 más arriba).
+      set request.jwt.claim.sub = '';
+      select id from public.portfolio_moderation_queue_page('Ficha oculta de prueba M115');
+    `,
+  });
+  assert.deepEqual(rows, []);
+});
