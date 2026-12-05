@@ -119,3 +119,74 @@ export async function getPublicProfile(profileId: string) {
 export type PublicProfile = NonNullable<
   Awaited<ReturnType<typeof getPublicProfile>>
 >;
+
+export const PORTFOLIO_MODERATION_PAGE_SIZE = 20;
+
+/**
+ * Página de la cola de moderación de portafolio (M115): fichas públicas,
+ * ocultas por moderación primero, con búsqueda por título o nombre del
+ * estudiante resuelta en SQL (`portfolio_moderation_queue_page`) — mismo
+ * patrón que `getProjectsForReviewPage` (M81). Reemplaza el único camino que
+ * había antes para encontrar una ficha a ocultar/reactivar: visitarla a mano
+ * en `/u/[id]`.
+ */
+export async function getPortfolioModerationQueuePage(page: number, filters: { q?: string }) {
+  const supabase = await createClient();
+  const offset = Math.max(page - 1, 0) * PORTFOLIO_MODERATION_PAGE_SIZE;
+
+  const { data: matches, error: matchError } = await supabase.rpc(
+    "portfolio_moderation_queue_page",
+    {
+      _q: filters.q?.trim() || undefined,
+      _limit: PORTFOLIO_MODERATION_PAGE_SIZE,
+      _offset: offset,
+    },
+  );
+
+  if (matchError) {
+    console.error("[portfolio_moderation_queue_page]", matchError.message);
+    return { items: [], total: 0, pageSize: PORTFOLIO_MODERATION_PAGE_SIZE };
+  }
+
+  const orderedIds = (matches ?? []).map((m) => m.id);
+  if (orderedIds.length === 0) {
+    if (offset > 0) {
+      const { data: primera } = await supabase.rpc("portfolio_moderation_queue_page", {
+        _q: filters.q?.trim() || undefined,
+        _limit: 1,
+        _offset: 0,
+      });
+      return {
+        items: [],
+        total: primera?.[0] ? Number(primera[0].total_count) : 0,
+        pageSize: PORTFOLIO_MODERATION_PAGE_SIZE,
+      };
+    }
+    return { items: [], total: 0, pageSize: PORTFOLIO_MODERATION_PAGE_SIZE };
+  }
+
+  const total = Number(matches?.[0]?.total_count ?? 0);
+
+  const { data, error } = await supabase
+    .from("portfolio_items")
+    .select(
+      "id, titulo, url, oculto_por_moderacion, oculto_motivo, profile_id, profile:profiles ( id, nombre )",
+    )
+    .in("id", orderedIds);
+
+  if (error) {
+    console.error("[getPortfolioModerationQueuePage]", error.message);
+    return { items: [], total: 0, pageSize: PORTFOLIO_MODERATION_PAGE_SIZE };
+  }
+
+  const porId = new Map((data ?? []).map((i) => [i.id, i]));
+  const items = orderedIds
+    .map((id) => porId.get(id))
+    .filter((i): i is NonNullable<typeof i> => Boolean(i));
+
+  return { items, total, pageSize: PORTFOLIO_MODERATION_PAGE_SIZE };
+}
+
+export type PortfolioModerationRow = Awaited<
+  ReturnType<typeof getPortfolioModerationQueuePage>
+>["items"][number];

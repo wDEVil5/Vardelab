@@ -635,6 +635,11 @@ isOneToOne: true
 "pilot_registro_abierto":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
+"portfolio_moderation_queue_page":
+{ Args: { "_limit"?: number,"_offset"?: number,"_q"?: string }; Returns: {
+              "id": string,"total_count": number
+            }[]
+                           },
 "search_published_projects":
 { Args: { "_limit"?: number,"_modalidad"?: string,"_offset"?: number,"_q"?: string,"_skill"?: string }; Returns: {
               "id": string,"total_count": number
