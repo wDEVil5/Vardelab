@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="144" viewBox="0 0 200 144" fill="none" stroke="#173660" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M5 45C22 18 62 17 54 36c-7 15-37-21 19-23" stroke="#3867ff" stroke-dasharray="4 6"/>
+  <g transform="translate(83 1) rotate(29) scale(.48) translate(-279 -29)" stroke-width="3.7">
+    <path fill="#3867ff" d="m279 29 113-22-50 79-14-31-22 8 5-21z"/>
+    <path fill="#fff" d="m279 29 113-22-81 35z"/>
+    <path fill="#173660" d="m306 63 15-19 7 11z"/>
+    <path fill="#dce6ff" d="m311 42 81-35-71 37-15 19z"/>
+  </g>
+  <path d="M18 133h164m5 0h7"/>
+  <path fill="#62d5a2" d="M41 108C14 112 18 87 30 69c6-10 14-10 20 1 12 21 11 36-9 38Z"/>
+  <path d="M40 133V83m0 14-7-7m7 12 8-9"/>
+  <path fill="white" d="M65 57h101v76H65z"/>
+  <rect x="61" y="50" width="109" height="9" rx="2" fill="#dce6ff"/>
+  <path fill="#e2ecff" d="M75 93h45v30H75zm55 0h24v40h-24z"/>
+  <path d="M97 93v30m38-12v6m-62 6h49"/>
+  <path stroke="white" stroke-width="3" d="m82 106 6-6m-4 14 7-7m50-2 5-5"/>
+  <path fill="#3867ff" d="M65 59h101l9 18q0 15-17 7-8 7-17 0-8 7-17 0-8 7-17 0-8 7-17 0-8 7-17 0-17 8-17-7Z"/>
+  <path fill="white" d="m79 59-6 18v7q8 8 17 0v-7l4-18zm29 0-1 18v7q8 8 17 0v-7l-1-18zm29 0 4 18v7q8 8 17 0v-7l-6-18z"/>
+  <path d="M56 77h119"/>
+  <path fill="#62d5a2" d="M170 119q-18-12-8-16 5-1 8 9 3-18 10-12 5 5-5 14 13-9 12-1-1 5-11 6z"/>
+  <path fill="white" d="M162 119h21l-3 14h-15z"/>
+</svg>

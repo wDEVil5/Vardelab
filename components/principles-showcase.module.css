@@ -1,0 +1,124 @@
+.stage {
+  padding-block: 3rem 1rem;
+}
+
+.track {
+  display: flex;
+  min-width: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  border-radius: 1.5rem;
+}
+
+.slide {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  flex: 0 0 100%;
+  min-width: 0;
+  align-content: center;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  gap: 1.5rem;
+  padding: 1.75rem clamp(1rem, 5vw, 3rem) 1.25rem;
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .stage {
+    padding-block: 4rem;
+  }
+
+  .track {
+    grid-column: 1 / -1;
+  }
+
+  .slide {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    align-content: center;
+    gap: 6%;
+    padding: 2.5rem 6%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Cada escena aporta su altura natural. Solo se expande el fondo. */
+@media (min-width: 48rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
+  .section::after {
+    content: "";
+    display: block;
+    height: 140svh;
+  }
+
+  .stage {
+    position: sticky;
+    top: 4rem;
+    display: grid;
+    align-content: center;
+    min-height: calc(100svh - 4rem);
+    padding-block: 1.5rem;
+  }
+
+  .track {
+    display: grid;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .slide {
+    grid-area: 1 / 1;
+    padding: clamp(2rem, 10svh - 2rem, 5rem) 8%;
+    visibility: hidden;
+    transition: visibility 0s 350ms;
+  }
+
+  .slide[data-active="true"] {
+    visibility: visible;
+    z-index: 1;
+    transition-delay: 0s;
+  }
+
+  .background {
+    transform: scale(calc(0.9 + 0.1 * var(--expansion, 0)));
+  }
+
+  .slide[data-active="true"] .background {
+    animation: tint 350ms ease-out;
+  }
+
+  .slide > :not(.background) {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+    transition: opacity 140ms ease-out, transform 140ms ease-out;
+  }
+
+  .slide[data-active="true"] > :not(.background) {
+    opacity: 1;
+    transform: none;
+    animation: enter 320ms 110ms ease-out backwards;
+  }
+}
+
+@keyframes tint {
+  from { opacity: 0; }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}

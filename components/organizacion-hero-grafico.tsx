@@ -5,9 +5,9 @@ import type { GraficoHeroId } from "@/features/organizations/necesidades-ejemplo
  * Mini-gráficos abstractos del hero de /organizaciones.
  *
  * Para agregar uno nuevo:
- * 1. Sumá el id en `GRAFICOS_HERO` (`features/organizations/necesidades-ejemplo.ts`).
- * 2. Agregá una entrada en el mapa `GRAFICOS` de abajo.
- * 3. Usalo en `hero.grafico` del catálogo.
+ * 1. Suma el id en `GRAFICOS_HERO` (`features/organizations/necesidades-ejemplo.ts`).
+ * 2. Agrega una entrada en el mapa `GRAFICOS` de abajo.
+ * 3. Úsalo en `hero.grafico` del catálogo.
  *
  * Son decorativos (aria-hidden desde el padre); no llevan texto de producto.
  */

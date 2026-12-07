@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 224" fill="none">
+  <g stroke="#173660" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Las tapas, el lomo y la cinta del cuaderno. -->
+    <path fill="#3867ff" d="m6 124 96-33 104-34 56 94-98 35q-5 9-14 5l-89 28z"/>
+    <path fill="#e3eaff" d="m10 118 98-30 94-35 54 93-96 35q-4 7-11 4l-86 28z"/>
+    <path d="m66 208 76-25m27-9 83-30"/>
+    <path fill="#62d5a2" d="m151 178 17 23 1-9 9 2-17-21z"/>
+    <path fill="#fff" d="M12 113q75-33 95-28l52 92q-26-4-95 28z"/>
+    <path fill="#f5f8ff" d="M107 85q21-21 94-36l52 92q-69 14-94 36z"/>
+    <path stroke="#bccdf9" stroke-width="1.2" d="M115 84q15-13 83-30m-94 38q-22 0-81 24m104-34 46 81m-35-85 46 80m-35-84 46 80m-35-84 46 80m-35-83 46 80m-35-83 46 80m-35-83 46 80M122 94q24-17 81-30m-75 40q24-17 81-30m-75 40q24-17 81-30m-75 40q24-17 81-30m-75 40q24-17 81-30m-75 40q24-17 81-30m-75 40q24-17 81-30m-75 40q24-17 81-30"/>
+    <path stroke="#3867ff" stroke-width="5" d="M43 121q17-7 36-12"/>
+    <path stroke-width="1.4" d="M49 133q26-10 57-17m-52 25q18-8 39-13m-35 21q25-10 58-18m-53 26 32-11m-22 29q28-12 58-18m-53 26q17-8 41-15"/>
+    <!-- Un trazo que sale de la página y se convierte en vuelo. -->
+    <circle cx="176" cy="112" r="4" fill="#3867ff" stroke="white"/>
+    <path d="M176 112C91-10 255 7 255 62c0 30-40 23-22-4 11-16 36-21 66-17" stroke="white" stroke-width="5"/>
+    <path d="M176 112C91-10 255 7 255 62c0 30-40 23-22-4 11-16 36-21 66-17" stroke="#3867ff" stroke-width="2.1" stroke-dasharray="5 6"/>
+    <path fill="#3867ff" d="m279 29 113-22-50 79-14-31-22 8 5-21z"/>
+    <path fill="#fff" d="m279 29 113-22-81 35z"/>
+    <path fill="#173660" d="m306 63 15-19 7 11z"/>
+    <path fill="#dce6ff" d="m311 42 81-35-71 37-15 19z"/>
+    <path stroke="#fff" stroke-width="1.2" d="m343 77 32-52"/>
+  </g>
+</svg>

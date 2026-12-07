@@ -56,18 +56,20 @@ export default async function Home() {
           Percepción estudiante: eyebrow + CTA primario; organizaciones como
           link secundario. Ancla: rotación calmada de pocos proyectos con
           cupo abierto (tilt en desktop; sin tilt en mobile). */}
-      <section className="relative mx-auto w-full max-w-6xl px-5 py-8 sm:px-6 sm:py-16 lg:py-20 lg:pb-22">
+      {/* Ocupa toda la primera pantalla (alto visible menos el header sticky
+          de 3.5rem), igual que el hero de /organizaciones. */}
+      <section className="relative mx-auto flex w-full max-w-7xl items-center px-5 py-8 sm:px-6 sm:py-16 md:min-h-[calc(100svh-3.5rem)] lg:px-10">
         {/* Móvil: solo mensaje + CTA (la ficha rotativa satura el primer pantallazo).
             md+: copy izquierda, card derecha. Los proyectos siguen abajo en el grid. */}
-        <div className="grid items-center gap-8 md:grid-cols-2 md:gap-10 lg:gap-12">
-            <div className="flex animate-rise flex-col items-start gap-5 sm:gap-7">
+        <div className="grid w-full items-center gap-8 md:grid-cols-[1.05fr_1fr] md:gap-10 lg:gap-16">
+            <div className="flex animate-rise flex-col items-start gap-5 sm:gap-8">
               <span className="text-xs font-semibold uppercase tracking-wide text-electric sm:text-sm">
                 Para estudiantes
               </span>
-              <h1 className="text-[1.85rem] font-bold leading-[1.15] tracking-tight text-ink sm:text-4xl sm:leading-tight lg:text-[3.25rem] lg:leading-[1.1]">
+              <h1 className="text-balance text-[1.85rem] font-bold leading-[1.15] tracking-tight text-ink sm:text-4xl sm:leading-tight md:text-5xl lg:text-6xl lg:font-semibold lg:leading-[1.04] lg:tracking-[-0.025em] xl:text-[4rem]">
                 Desafíos reales. Talento que se demuestra.
               </h1>
-              <p className="max-w-lg text-base text-muted sm:text-lg sm:leading-relaxed lg:text-xl">
+              <p className="max-w-xl text-pretty text-base text-muted sm:text-lg sm:leading-relaxed md:text-xl">
                 Empieza con un microdesafío acotado: practica colaborar y llega
                 a tu práctica o primer trabajo con más seguridad.
               </p>
@@ -76,7 +78,7 @@ export default async function Home() {
                   href="/proyectos"
                   className={cn(
                     buttonClasses({ variant: "primary" }),
-                    "h-12 w-full justify-center px-7 text-base sm:w-auto sm:text-lg",
+                    "h-12 w-full justify-center px-7 text-base sm:w-auto sm:text-lg lg:h-14 lg:px-8",
                   )}
                 >
                   Explorar proyectos
@@ -109,7 +111,77 @@ export default async function Home() {
           </div>
       </section>
 
-      {/* 2 · PROYECTOS DESTACADOS */}
+      {/* 3 · TU PANEL (muestra el producto real, no solo lo describe) */}
+      <section className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-6 sm:py-14">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[linear-gradient(135deg,#0d1b2e_0%,#0a1420_100%)] py-8 text-white sm:py-10 md:py-14">
+            <div className="grid items-center gap-8 md:grid-cols-[1fr_1.15fr] md:gap-10">
+              <div className="px-6 sm:px-10 md:pr-6">
+                <span className="text-xs font-semibold uppercase tracking-wide text-electric sm:text-sm">
+                  Para estudiantes
+                </span>
+                <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+                  Del primer desafío a la última entrega.
+                </h2>
+                <p className="mt-5 max-w-md text-base leading-relaxed text-white/70 sm:text-lg">
+                  Postula, sigue los hitos y reúne tu trabajo en un solo lugar.
+                </p>
+                <div className="hidden md:block">
+                  <Link
+                    href="/proyectos"
+                    className={cn(
+                      buttonClasses({ variant: "primary" }),
+                      "mt-8 h-11 px-6 text-base",
+                    )}
+                  >
+                    Explorar proyectos
+                  </Link>
+                </div>
+              </div>
+
+              <div className="px-6 sm:px-10 md:px-0">
+                <ParallaxBlock className="overflow-hidden rounded-2xl bg-white shadow-2xl md:w-[116%]">
+                  <Image
+                    src="/landing/foto-inicio.webp"
+                    alt="Panel del estudiante en Vardelab: progreso del proyecto, postulaciones y próximas entregas."
+                    width={1800}
+                    height={939}
+                    className="block w-full"
+                    sizes="100vw"
+                    priority
+                  />
+                </ParallaxBlock>
+              </div>
+
+              <div className="flex justify-center px-6 md:hidden">
+                <Link
+                  href="/proyectos"
+                  className={cn(
+                    buttonClasses({ variant: "primary" }),
+                    "h-11 px-6 text-base",
+                  )}
+                >
+                  Explorar proyectos
+                </Link>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* 4 · CÓMO FUNCIONA (flujo del estudiante como protagonista) */}
+      <section id="como-funciona" className="scroll-mt-20 bg-white sm:scroll-mt-32">
+        <div className="mx-auto w-full max-w-5xl px-5 py-10 sm:px-6 sm:py-16">
+          <ProcessStack
+            titulo="Así empiezas, paso a paso."
+            pasos={PASOS_ESTUDIANTE}
+          />
+        </div>
+      </section>
+
+      {/* 4.5 · PROYECTOS DESTACADOS — después de "Cómo funciona", no junto
+          al hero: el hero ya muestra un proyecto abierto (misma lista), y acá
+          la grilla llega cuando ya se entendió el proceso: "ahora elige uno". */}
       {destacados.length > 0 && (
         <section className="bg-surface">
           <div className="mx-auto w-full max-w-5xl px-5 py-10 sm:px-6 sm:py-16">
@@ -151,274 +223,175 @@ export default async function Home() {
         </section>
       )}
 
+      {/* 5 · EXPERIENCIA VARDELAB */}
+      <PrinciplesShowcase items={PRINCIPIOS} />
 
+      {/* 5.5 · PORTAFOLIO */}
+      <section
+        aria-labelledby="portafolio-estudiante"
+        className="mx-auto w-full max-w-5xl px-5 py-12 sm:px-6 sm:py-20"
+      >
+        <Reveal className="grid items-center gap-10 md:grid-cols-[1fr_1.08fr] md:gap-12 lg:gap-20">
+          <div className="max-w-md">
+            <h2
+              id="portafolio-estudiante"
+              className="text-[2rem] leading-[1.1] font-semibold tracking-[-0.04em] text-balance text-ink sm:text-4xl lg:text-[2.75rem]"
+            >
+              Tu experiencia también merece un lugar en tu portafolio.
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-pretty text-muted lg:text-lg">
+              Al finalizar un microproyecto, puedes documentar lo que
+              construiste, explicar tu contribución y mostrar lo que aprendiste.
+            </p>
+          </div>
 
-      {/* 3 · TU PANEL (muestra el producto real, no solo lo describe) */}
-      <section className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-6 sm:py-14">
-        <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[linear-gradient(135deg,#0d1b2e_0%,#0a1420_100%)] py-8 text-white sm:py-10 md:py-20">
-            <div className="grid items-center gap-8 md:grid-cols-[1fr_1.15fr] md:gap-10">
-              <div className="px-6 sm:px-10 md:pr-6">
-                <span className="text-xs font-semibold uppercase tracking-wide text-electric sm:text-sm">
-                  Tu recorrido
-                </span>
-                <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-                  Todo lo que haces, claro desde el primer día.
-                </h2>
-                <p className="mt-3 max-w-md text-base leading-relaxed text-white/70">
-                  Desde que postulas hasta que entregas, tienes en un solo lugar
-                  el proyecto, tus próximos pasos y el avance que vas
-                  construyendo.
-                </p>
-                <ul className="mt-8 flex flex-col gap-5">
-                  {[
-                    "Tu proyecto y el avance de cada hito.",
-                    "Tus postulaciones, respuestas y próximos pasos.",
-                    "Entregas claras para saber qué hacer y cuándo.",
-                    "Evidencia de lo que aprendiste y aportaste.",
-                  ].map((item) => (
-                    <li key={item} className="flex items-center gap-3 text-base text-white/80">
-                      <span
-                        className="flex size-5 shrink-0 items-center justify-center rounded-full bg-sprout/20 text-sprout"
-                        aria-hidden
-                      >
-                        <svg
-                          viewBox="0 0 24 24"
-                          className="size-3"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth={2.5}
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <path d="M5 13l4 4L19 7" />
-                        </svg>
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <div className="hidden md:block">
-                  <Link
-                    href="/proyectos"
-                    className={cn(
-                      buttonClasses({ variant: "primary" }),
-                      "mt-9 h-11 px-6 text-base",
-                    )}
-                  >
-                    Explorar proyectos
-                  </Link>
+          <figure className="group mx-auto w-full max-w-md px-3 pt-5 sm:px-6">
+            <div className="relative isolate">
+              <div
+                aria-hidden="true"
+                className="absolute inset-1 -z-20 origin-bottom-left -rotate-3 rounded-2xl border border-electric/10 bg-[#cedaff] transition-transform duration-500 ease-out motion-safe:md:group-hover:-rotate-6"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-1 -z-10 origin-bottom-right rotate-3 rounded-2xl border border-ink/5 bg-[#c4ebde] transition-transform duration-500 ease-out motion-safe:md:group-hover:rotate-6"
+              />
+              <div className="rounded-2xl border border-border bg-white p-2.5 shadow-[0_16px_36px_-16px_rgba(13,37,59,0.22)]">
+                <Image
+                  src="/landing/mapa-senderos.svg"
+                  alt="Ruta trazada entre montañas y un lago en el mapa del proyecto."
+                  width={720}
+                  height={288}
+                  className="w-full rounded-md"
+                />
+                <div className="px-2.5 pt-4 pb-3 sm:px-3.5 sm:pt-5 sm:pb-4">
+                  <h3 className="text-xl font-semibold tracking-tight text-ink">
+                    Mapa de senderos
+                  </h3>
+                  <p className="mt-1 text-sm text-muted">
+                    Club Andino del Valle · Diseño UX/UI
+                  </p>
+                  <p className="mt-4 text-sm leading-relaxed text-pretty text-ink/80">
+                    Diseñé un prototipo interactivo en Figma. Tras probarlo con
+                    el club, añadí la duración y la dificultad de cada ruta.
+                  </p>
                 </div>
               </div>
-
-              <div className="px-6 sm:px-10 md:px-0">
-                <ParallaxBlock className="overflow-hidden rounded-2xl bg-white shadow-2xl md:w-[142%]">
-                  <Image
-                    src="/landing/foto-inicio.webp"
-                    alt="Panel del estudiante en Vardelab: progreso del proyecto, postulaciones y próximas entregas."
-                    width={1800}
-                    height={939}
-                    className="block w-full"
-                    sizes="100vw"
-                    priority
-                  />
-                </ParallaxBlock>
-              </div>
-
-              <div className="flex justify-center px-6 md:hidden">
-                <Link
-                  href="/proyectos"
-                  className={cn(
-                    buttonClasses({ variant: "primary" }),
-                    "h-11 px-6 text-base",
-                  )}
-                >
-                  Explorar proyectos
-                </Link>
-              </div>
             </div>
-          </div>
+            <figcaption className="mt-5 text-center text-sm text-muted">
+              Ejemplo de portafolio
+            </figcaption>
+          </figure>
         </Reveal>
       </section>
 
-      {/* 4 · CÓMO FUNCIONA (flujo del estudiante como protagonista) */}
-      <section id="como-funciona" className="scroll-mt-20 bg-white sm:scroll-mt-32">
-        <div className="mx-auto w-full max-w-5xl px-5 py-10 sm:px-6 sm:py-16">
-          <ProcessStack
-            titulo="Así empiezas, paso a paso."
-            pasos={PASOS_ESTUDIANTE}
-          />
-        </div>
-      </section>
-
-      {/* 4.25 · CÓMO SURGIÓ — contenedor acotado (no full bleed) */}
-      <section className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-6 sm:py-14">
-        <FadeContent>
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-surface px-6 py-10 sm:px-10 sm:py-12">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0"
+      {/* 5.6 · CÓMO SURGIÓ */}
+      <section
+        aria-labelledby="origen-vardelab"
+        className="mx-auto w-full max-w-5xl px-5 py-10 sm:px-6 sm:py-16"
+      >
+        <FadeContent
+          blur={false}
+          className="grid gap-8 md:grid-cols-[0.9fr_1.1fr] md:gap-12 lg:gap-20"
+        >
+          <div>
+            <p className="text-base font-medium text-muted">Cómo surgió</p>
+            <h2
+              id="origen-vardelab"
+              className="mt-4 max-w-[18ch] text-[2rem] leading-[1.1] font-semibold tracking-[-0.045em] text-balance text-ink sm:text-[2.625rem] md:text-4xl lg:text-[2.875rem]"
             >
-              <div className="animate-breathe absolute -top-12 -right-8 size-48 rounded-full bg-electric/15 blur-3xl" />
-              <div
-                className="animate-breathe absolute -bottom-14 -left-10 size-44 rounded-full bg-sprout/15 blur-3xl"
-                style={{ animationDelay: "-3s" }}
-              />
+              Hay cosas que no se aprenden hasta que toca hacerlas de verdad.
+            </h2>
+            <Image
+              src="/landing/origen-vardelab.svg"
+              alt=""
+              width={400}
+              height={224}
+              className="mx-auto mt-6 w-56 sm:w-72 md:mx-0 md:mt-10 md:w-full md:max-w-sm"
+            />
+          </div>
+
+          <div className="space-y-7 text-base leading-relaxed text-pretty text-ink/75 lg:space-y-8 lg:text-[1.0625rem]">
+            <div>
+              <h3 className="mb-2 text-lg font-semibold tracking-tight text-ink">
+                La pregunta
+              </h3>
+              <p>
+                Al buscar la primera práctica, muchos estudiantes se
+                enfrentan a la misma pregunta: “¿Qué experiencia puedo
+                mostrar?” Han aprendido en clases, pero todavía no han
+                trabajado con un usuario real, un plazo y un equipo.
+              </p>
             </div>
-
-            <div className="relative">
-              <span className="text-xs font-semibold uppercase tracking-wide text-electric">
-                Cómo surgió
-              </span>
-              <h2 className="mt-3 max-w-2xl text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                Hay cosas que no se aprenden hasta que toca hacerlas de verdad.
-              </h2>
-
-              <div className="mt-9 grid gap-8 sm:mt-10 sm:gap-9">
-                <div className="grid gap-3 sm:grid-cols-[9rem_1fr] sm:gap-8">
-                  <p className="text-xs font-semibold tracking-wide text-electric uppercase sm:pt-1">
-                    La pregunta
-                  </p>
-                  <p className="max-w-[65ch] text-base leading-relaxed text-muted sm:text-lg">
-                    Al buscar la primera práctica, muchos estudiantes se
-                    enfrentan a la misma pregunta: “¿Qué experiencia puedo
-                    mostrar?” Han aprendido en clases, pero todavía no han
-                    trabajado con un usuario real, un plazo y un equipo.
-                  </p>
-                </div>
-
-                <div className="grid gap-3 sm:grid-cols-[9rem_1fr] sm:gap-8">
-                  <p className="text-xs font-semibold tracking-wide text-electric uppercase sm:pt-1">
-                    La otra realidad
-                  </p>
-                  <p className="max-w-[65ch] text-base leading-relaxed text-muted sm:text-lg">
-                    Al mismo tiempo, hay organizaciones con necesidades
-                    concretas —mejorar un sitio, ordenar datos, probar una
-                    idea— que no requieren contratar a un equipo completo.
-                  </p>
-                </div>
-
-                <div className="grid gap-3 sm:grid-cols-[9rem_1fr] sm:gap-8">
-                  <p className="text-xs font-semibold tracking-wide text-electric uppercase sm:pt-1">
-                    El encuentro
-                  </p>
-                  <p className="max-w-[65ch] text-base leading-relaxed text-muted sm:text-lg">
-                    Vardelab surgió para conectar ambos lados: convertir esas
-                    necesidades en microproyectos acotados, con acompañamiento
-                    y un resultado que se puede mostrar. No reemplaza una
-                    práctica; ofrece un lugar para empezar a hacer.
-                  </p>
-                </div>
-
-                <blockquote className="max-w-2xl sm:ml-44">
-                  <p className="text-xl font-semibold leading-snug tracking-tight text-ink sm:text-2xl">
-                    La confianza profesional no aparece antes de empezar. Se
-                    construye haciendo.
-                  </p>
-                </blockquote>
-              </div>
+            <div>
+              <h3 className="mb-2 text-lg font-semibold tracking-tight text-ink">
+                La otra realidad
+              </h3>
+              <p>
+                Al mismo tiempo, algunas organizaciones necesitan mejorar un
+                sitio, ordenar datos o probar una idea. Para eso no siempre
+                hace falta contratar a un equipo completo.
+              </p>
             </div>
+            <div>
+              <h3 className="mb-2 text-lg font-semibold tracking-tight text-ink">
+                El encuentro
+              </h3>
+              <p>
+                Vardelab surgió para conectar ambos lados: convertir esas
+                necesidades en microproyectos acotados, con acompañamiento
+                y un resultado que se puede mostrar. No reemplaza una
+                práctica; ofrece un lugar para empezar a hacer.
+              </p>
+            </div>
+            <p className="pt-1 text-xl leading-snug font-semibold tracking-tight text-pretty text-ink sm:text-2xl">
+              La confianza profesional no aparece antes de empezar. Se
+              construye haciendo.
+            </p>
           </div>
         </FadeContent>
       </section>
 
-      {/* 4.5 · PROPONER UN DESAFÍO (growth loop: el estudiante detecta necesidades) */}
-      <section className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-6 sm:py-14">
-        <Reveal>
-          <div className="flex flex-col gap-6 py-2 sm:flex-row sm:items-center sm:gap-7">
-            <span className="flex size-14 shrink-0 items-center justify-center rounded-full border border-electric/20 bg-electric/5 text-electric">
-              <svg
-                viewBox="0 0 24 24"
-                className="size-7"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={1.7}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden
-              >
-                <rect x="3" y="13" width="7" height="7" rx="1.8" />
-                <rect x="14" y="4" width="7" height="7" rx="1.8" />
-                <path d="M10 16.5h1.5a5 5 0 0 0 5-5V11" />
-              </svg>
-            </span>
-            <div className="min-w-0 flex-1">
-              <h2 className="max-w-2xl text-xl font-semibold leading-snug tracking-tight text-ink sm:text-2xl">
-                ¿Conoces una necesidad que podría convertirse en un microproyecto?
-              </h2>
-              <p className="mt-2 max-w-xl text-base leading-relaxed text-muted">
-                Puede ser en tu organización o en una cercana. Cuéntanos qué hace
-                falta y te ayudamos a darle un alcance claro.
-              </p>
-            </div>
-            <Link
-              href="/proponer"
-              className={cn(
-                buttonClasses({ variant: "primary" }),
-                "group h-11 w-full shrink-0 justify-center gap-2.5 px-6 text-base shadow-none transition-[background-color,box-shadow] duration-300 ease-out hover:bg-ink hover:shadow-[0_10px_22px_-12px_rgba(13,37,59,0.5)] motion-reduce:transition-none sm:w-auto",
-              )}
+      {/* 5.7 · PROPONER UN DESAFÍO */}
+      <section
+        aria-labelledby="proponer-desafio"
+        className="mx-auto w-full max-w-4xl px-5 pt-8 pb-12 sm:px-6 sm:pt-14 sm:pb-20"
+      >
+        <Reveal className="grid items-center justify-items-center gap-4 text-center sm:grid-cols-[auto_1fr] sm:justify-items-start sm:gap-x-6 sm:text-left lg:grid-cols-[auto_1fr_auto]">
+          <Image
+            src="/landing/proponer-desafio.svg"
+            alt=""
+            width={200}
+            height={144}
+            className="w-24 sm:row-span-2 sm:w-28 lg:row-span-1 lg:w-32"
+          />
+          <div>
+            <h2
+              id="proponer-desafio"
+              className="text-lg leading-snug font-semibold tracking-tight text-balance text-ink sm:text-xl"
             >
-              Proponer un desafío
-              <span
-                aria-hidden
-                className="transition-transform duration-300 ease-out group-hover:translate-x-1 group-focus-visible:translate-x-1 motion-reduce:transition-none"
-              >
-                →
-              </span>
-            </Link>
+              ¿Conoces una organización que necesite ayuda?
+            </h2>
+            <p className="mt-1.5 max-w-lg text-sm leading-relaxed text-pretty text-muted">
+              Puede ser una pyme, una fundación o una iniciativa cercana.
+              Cuéntanos qué necesita y te ayudamos a convertirlo en un
+              microproyecto.
+            </p>
           </div>
-        </Reveal>
-      </section>
-
-      {/* 5 · PRINCIPIOS (espacio diferenciador, anclado con scroll storytelling) */}
-      <PrinciplesShowcase items={PRINCIPIOS} />
-
-      {/* 5.5 · RESULTADO PARA EL ESTUDIANTE
-          Refuerza qué queda al finalizar sin sumar otra sección pesada. */}
-      <section className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-6 sm:py-14">
-        <Reveal>
-          <div className="rounded-2xl border border-border bg-surface px-6 py-7 sm:px-8 sm:py-8">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wide text-electric">
-                Al terminar
-              </p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                Qué puedes mostrar después de colaborar.
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-                No te llevas solo una experiencia: terminas con evidencia concreta
-                de lo que hiciste y aprendiste.
-              </p>
-            </div>
-            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                "Un entregable real para mostrar.",
-                "Tu contribución descrita con claridad.",
-                "Retroalimentación sobre el proceso.",
-                "Una experiencia documentada para tu portafolio.",
-              ].map((item) => (
-                <div key={item} className="flex gap-2.5 text-sm text-ink">
-                  <span
-                    className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-sprout/20 text-sprout"
-                    aria-hidden
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="size-3.5"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={2.5}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M5 13l4 4L19 7" />
-                    </svg>
-                  </span>
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+          <Link
+            href="/proponer"
+            className={cn(
+              buttonClasses({ variant: "outline-primary" }),
+              "group min-h-11 w-full gap-2.5 px-6 duration-300 ease-out hover:shadow-[0_10px_22px_-12px_rgba(56,103,255,0.35)] motion-reduce:transition-none sm:w-auto",
+            )}
+          >
+            Proponer un desafío
+            <span
+              aria-hidden
+              className="transition-transform duration-300 ease-out motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1"
+            >
+              →
+            </span>
+          </Link>
         </Reveal>
       </section>
 
@@ -429,7 +402,7 @@ export default async function Home() {
             Preguntas frecuentes
           </h2>
         </Reveal>
-        <Reveal delayMs={80}>
+        <Reveal delayMs={80} className="max-md:translate-none max-md:transition-opacity">
           <div className="mt-8">
             <Faq items={FAQ} />
           </div>
@@ -504,39 +477,34 @@ const FAQ = [
   },
 ];
 
-// Principios de Vardelab (sección diferenciadora). Cada uno con un ejemplo
-// concreto y verdadero ("en la práctica"), atado a una funcionalidad real.
 const PRINCIPIOS: PrincipleShowcaseItem[] = [
   {
-    icon: "alcance",
-    titulo: "Alcance definido",
+    escena: "alcance",
+    etiqueta: "Alcance",
+    titulo: "Un desafío bien definido",
     texto:
-      "Cada desafío nace con objetivos, plazo y entregable claros. Nada de tareas difusas a mitad de camino.",
-    practica:
-      "En la ficha ves duración, dedicación estimada y entregable antes de postular.",
+      "Antes de postular, sabes qué necesita la organización, cuánto tiempo tendrás que dedicarle y qué vas a entregar.",
   },
   {
-    icon: "hitos",
-    titulo: "Acompañamiento por hitos",
+    escena: "hitos",
+    etiqueta: "Hitos",
+    titulo: "Revisión por hitos",
     texto:
-      "Avanzas por etapas con retroalimentación en el camino. No estás solo hasta el final.",
-    practica:
-      "Entregas parciales que se revisan hito a hito, con seguimiento visible.",
+      "El proyecto se divide en hitos. En cada entrega puedes recibir comentarios de la organización y ajustar tu trabajo antes de seguir.",
   },
   {
-    icon: "resultado",
-    titulo: "Colaboración real",
+    escena: "equipo",
+    etiqueta: "Equipo",
+    titulo: "Tu rol en el equipo",
     texto:
-      "Trabajas con roles, plazos y herramientas de verdad: coordinación, no solo tareas sueltas.",
-    practica:
-      "Un desafío concreto en equipo de 1 a 5, junto a una organización, pyme, fundación u otra institución.",
+      "Cada proyecto reúne de 1 a 5 estudiantes. Coordinas tu aporte con la organización y, si trabajas en equipo, con tus compañeros.",
   },
   {
-    icon: "barrera",
-    titulo: "Barrera baja",
+    escena: "postulacion",
+    etiqueta: "Postulación",
+    titulo: "Sin experiencia previa",
     texto:
-      "Hay roles pensados para empezar. Lo que importa es querer aprender haciendo.",
-    practica: "Proyectos marcados “apto sin experiencia” en el catálogo.",
+      "Busca proyectos marcados como aptos sin experiencia. Elige un rol y cuenta qué te interesa aprender y cómo podrías aportar.",
   },
 ];
 
