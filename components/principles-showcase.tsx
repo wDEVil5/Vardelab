@@ -1,265 +1,265 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import styles from "./principles-showcase.module.css";
 
-export type PrincipleShowcaseItem = {
-  titulo: string;
-  texto: string;
-  practica: string;
-  icon?: string;
+const tonos = {
+  alcance: "bg-deep text-white",
+  hitos: "bg-[#e8eef4] text-ink",
+  equipo: "bg-[#e6f2ec] text-ink",
+  postulacion: "bg-[#f4e9e5] text-ink",
 };
 
-const PALETTES = [
-  { background: "#183451", foreground: "#FFFFFF", muted: "rgba(255,255,255,0.62)", border: "rgba(255,255,255,0.16)" },
-  { background: "#E8EEF4", foreground: "#0D253B", muted: "#607086", border: "#D4DEE8" },
-  { background: "#E6F2EC", foreground: "#0D253B", muted: "#607086", border: "#CDE4D8" },
-  { background: "#F4E9E5", foreground: "#0D253B", muted: "#607086", border: "#EAD5CE" },
-];
+export type PrincipleShowcaseItem = {
+  escena: keyof typeof tonos;
+  etiqueta: string;
+  titulo: string;
+  texto: string;
+};
 
-function PrincipleMark({ index, color }: { index: number; color: string }) {
-  const common = {
-    fill: "none",
-    stroke: color,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-    strokeWidth: 1.5,
-  };
-
-  if (index === 1) {
-    return (
-      <svg viewBox="0 0 180 180" className="size-64 opacity-35 lg:size-72" aria-hidden>
-        <path d="M30 45h120M30 90h120M30 135h120" {...common} opacity=".35" />
-        <circle cx="42" cy="45" r="8" {...common} />
-        <circle cx="90" cy="90" r="8" {...common} />
-        <circle cx="138" cy="135" r="8" {...common} />
-        <path d="M42 53c0 20 48 17 48 29s48 10 48 45" {...common} />
-      </svg>
-    );
+function Escena({ tipo }: { tipo: PrincipleShowcaseItem["escena"] }) {
+  switch (tipo) {
+    case "alcance":
+      return (
+        <>
+          <Image
+            src="/landing/mapa-senderos.svg"
+            alt=""
+            width={720}
+            height={288}
+            className="mb-4 h-auto w-full rounded-md"
+          />
+          <p className="text-lg font-semibold tracking-tight">Mapa de senderos</p>
+          <p className="mt-1 text-sm text-muted">Club Andino del Valle</p>
+          <dl className="mt-4 space-y-2 border-t border-border pt-4">
+            {[
+              ["Duración", "4 semanas"],
+              ["Dedicación", "5 horas semanales"],
+              ["Entrega", "Prototipo interactivo"],
+            ].map(([label, value]) => (
+              <div key={label} className="flex flex-wrap justify-between gap-x-2">
+                <dt className="text-muted">{label}</dt>
+                <dd className="font-medium">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      );
+    case "hitos":
+      return (
+        <>
+          <p className="text-lg font-semibold tracking-tight">Hitos del proyecto</p>
+          <p className="mt-1 text-sm text-muted">Mapa de senderos</p>
+          <div className="mt-5 flex gap-1.5" aria-hidden>
+            <span className="h-1.5 flex-1 rounded-full bg-sprout" />
+            <span className="flex-1 rounded-full bg-electric" />
+            <span className="flex-1 rounded-full bg-border" />
+          </div>
+          <dl className="mt-5 space-y-4">
+            {[
+              ["Selección de rutas", "Aprobado"],
+              ["Boceto del mapa", "En revisión"],
+              ["Prototipo final", "Pendiente"],
+            ].map(([label, status]) => (
+              <div key={label} className="flex flex-wrap justify-between gap-x-2">
+                <dt className="font-medium">{label}</dt>
+                <dd className="text-muted">{status}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-5 border-t border-border pt-4 text-ink/80">
+            <strong className="mb-1 block font-medium text-ink">Comentario del club</strong>
+            ¿Podemos mostrar la dificultad de cada ruta?
+          </p>
+        </>
+      );
+    case "equipo":
+      return (
+        <>
+          <p className="text-lg font-semibold tracking-tight">Equipo del proyecto</p>
+          <p className="mt-1 text-sm text-muted">Mapa de senderos</p>
+          <ul className="mt-3 divide-y divide-border">
+            {[
+              ["VS", "Valentina Soto", "Diseño UX/UI", "bg-electric text-white"],
+              ["ML", "Martín Lagos", "Desarrollo web", "bg-deep text-white"],
+              ["AR", "Antonia Ríos", "Contenidos", "bg-sprout/30 text-ink"],
+            ].map(([initials, name, role, color]) => (
+              <li key={name} className="flex items-center gap-3 py-3 last:pb-0">
+                <span
+                  aria-hidden
+                  className={`grid size-10 place-items-center rounded-full text-xs font-semibold ${color}`}
+                >
+                  {initials}
+                </span>
+                <div>
+                  <p className="font-medium">{name}</p>
+                  <p className="text-muted">{role}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
+      );
+    case "postulacion":
+      return (
+        <>
+          <p className="text-lg font-semibold tracking-tight">Tu postulación</p>
+          <p className="mt-1 text-sm text-muted">Mapa de senderos</p>
+          <p className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4 font-medium">
+            Diseño UX/UI
+            <span className="rounded-full bg-sprout/20 px-2.5 py-1 text-xs">
+              Apto sin experiencia
+            </span>
+          </p>
+          <p className="mt-5 font-medium">¿Por qué te interesa este rol?</p>
+          <p className="mt-2 rounded-md bg-surface p-3 leading-relaxed text-ink/80">
+            Quiero aprender a probar un prototipo con personas que hacen
+            trekking. Puedo diseñar las fichas de cada sendero en Figma.
+          </p>
+        </>
+      );
   }
-
-  if (index === 2) {
-    return (
-      <svg viewBox="0 0 180 180" className="size-64 opacity-35 lg:size-72" aria-hidden>
-        <path d="M42 90h96M42 90l38-42M80 48l58 42M42 90l38 42M80 132l58-42" {...common} opacity=".65" />
-        <circle cx="42" cy="90" r="14" {...common} />
-        <circle cx="80" cy="48" r="10" {...common} />
-        <circle cx="80" cy="132" r="10" {...common} />
-        <circle cx="138" cy="90" r="14" {...common} />
-      </svg>
-    );
-  }
-
-  if (index === 3) {
-    return (
-      <svg viewBox="0 0 180 180" className="size-64 opacity-35 lg:size-72" aria-hidden>
-        <path d="M48 145V52a12 12 0 0 1 12-12h60a12 12 0 0 1 12 12v93M48 145h84" {...common} />
-        <path d="M75 95h58M113 75l20 20-20 20" {...common} />
-        <circle cx="75" cy="95" r="4" fill={color} stroke="none" />
-      </svg>
-    );
-  }
-
-  return null;
 }
 
-/** Experiencia de principios basada en Scroll Expand. */
-export function PrinciplesShowcase({
-  items,
-}: {
-  items: PrincipleShowcaseItem[];
-}) {
+export function PrinciplesShowcase({ items }: { items: PrincipleShowcaseItem[] }) {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
 
   useEffect(() => {
-    const section = sectionRef.current;
-    const stage = stageRef.current;
-    if (!section || !stage) return;
-
+    const section = sectionRef.current!;
+    const stage = stageRef.current!;
+    const track = trackRef.current!;
     let frame = 0;
     let lastExpansion = -1;
+
     const update = () => {
-      const travel = Math.max(section.offsetHeight - window.innerHeight, 1);
-      const passed = Math.min(
-        Math.max(-section.getBoundingClientRect().top, 0),
-        travel,
-      );
-      const nextProgress = passed / travel;
-      const expansion = Math.min(nextProgress / 0.28, 1);
-      if (expansion !== lastExpansion) {
-        stage.style.width = `${58 + expansion * 42}%`;
-        stage.style.height = `${58 + expansion * 22}%`;
-        stage.style.borderRadius = `${40 - expansion * 12}px`;
+      const travel = section.offsetHeight - stage.offsetHeight;
+      if (!travel) {
+        const index = Math.round(track.scrollLeft / track.clientWidth);
+        setActive(Math.max(0, Math.min(items.length - 1, index)));
+        return;
+      }
+      const offset = stage.getBoundingClientRect().top - section.getBoundingClientRect().top;
+      const progress = Math.max(0, Math.min(1, offset / travel));
+      setActive(Math.round(progress * (items.length - 1)));
+      const expansion = Math.min(1, progress * 6);
+      if (lastExpansion !== expansion) {
+        track.style.setProperty("--expansion", String(expansion));
         lastExpansion = expansion;
       }
-
-      setActiveIndex(Math.min(items.length - 1, Math.round(nextProgress * (items.length - 1))));
     };
-
-    const onScroll = () => {
+    const schedule = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(update);
     };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", update);
+    // Solo la versión anclada sigue el desplazamiento vertical.
+    const sync = () => {
+      window.removeEventListener("scroll", schedule);
+      if (section.offsetHeight > stage.offsetHeight) {
+        window.addEventListener("scroll", schedule, { passive: true });
+      }
+      schedule();
+    };
+    const observer = new ResizeObserver(sync);
+    observer.observe(section);
+    observer.observe(stage);
+    track.addEventListener("scroll", schedule, { passive: true });
     return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      track.removeEventListener("scroll", schedule);
       cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", update);
     };
   }, [items.length]);
-  const activeItem = items[activeIndex];
-  const activePalette = PALETTES[activeIndex % PALETTES.length];
+
+  function goTo(index: number) {
+    const section = sectionRef.current!;
+    const stage = stageRef.current!;
+    const track = trackRef.current!;
+    const travel = section.offsetHeight - stage.offsetHeight;
+    if (travel > 0) {
+      const start = section.getBoundingClientRect().top - parseFloat(getComputedStyle(stage).top);
+      window.scrollBy({
+        top: start + (index / (items.length - 1)) * travel,
+        // Al estar anclado, dejar que la transición conecte las dos
+        // escenas sin mostrar fugazmente las intermedias.
+        behavior: start <= 0 && start >= -travel ? "instant" : "auto",
+      });
+    } else {
+      track.scrollTo({ left: index * track.clientWidth });
+    }
+  }
 
   return (
-    <>
-      <section
-        ref={sectionRef}
-        className="relative isolate hidden overflow-visible bg-cloud text-ink md:block"
-        style={{
-          height: `${Math.max(items.length * 78, 300)}vh`,
-          background: "linear-gradient(to bottom, #f7f8f4 0%, #f7f8f4 calc(100% - 180px), #ffffff 100%)",
-        }}
-      >
-        <div className="sticky top-14 flex h-[calc(100vh-3.5rem)] items-center overflow-hidden">
-          <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-8 py-12 lg:px-12">
-            <div className="flex items-end justify-between gap-8">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-electric">
-                  La experiencia Vardelab
-                </p>
-                <h2 className="mt-4 max-w-3xl text-4xl font-bold leading-[0.96] tracking-tighter lg:text-6xl">
-                  Aprender haciendo,
-                  <span className="block text-muted">con un marco claro.</span>
-                </h2>
-              </div>
-              <p className="hidden max-w-xs pb-1 text-sm leading-relaxed text-muted lg:block">
-                Cuatro decisiones que cuidan el tiempo del estudiante, de la
-                organización y del resultado final.
-              </p>
-            </div>
-
-            <div className="relative flex h-[min(62vh,38rem)] items-center justify-center">
-              <div
-                ref={stageRef}
-                className="relative flex shrink-0 overflow-hidden border p-6 transition-[background-color,border-color] duration-500 ease-out lg:p-9"
-                style={{
-                  width: "58%",
-                  height: "58%",
-                  borderRadius: 40,
-                  backgroundColor: activePalette.background,
-                  borderColor: activePalette.border,
-                  color: activePalette.foreground,
-                }}
-                aria-live="polite"
+    <section ref={sectionRef} className={styles.section} aria-labelledby="experiencia-vardelab">
+      <div ref={stageRef} className={styles.stage}>
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-x-6 gap-y-5 px-5 sm:px-6 md:grid-cols-[1fr_auto] md:gap-y-8">
+          <h2 id="experiencia-vardelab" className="text-3xl font-semibold tracking-tight text-balance text-ink lg:text-4xl">
+            La experiencia Vardelab
+          </h2>
+          <div ref={trackRef} className={`${styles.track} scrollbar-none`}>
+            {items.map(({ escena, titulo, texto }, index) => (
+              <article
+                key={escena}
+                id={`experiencia-${escena}`}
+                data-active={active === index}
+                className={styles.slide}
               >
-                {/* Marca de fondo: al 8% de opacidad, más alta que la tarjeta
-                    para que el overflow-hidden del contenedor la corte arriba,
-                    abajo y a la derecha — solo se insinúa, nunca tapa el texto. */}
-                <img
-                  src={activePalette.foreground === "#FFFFFF" ? "/brand/vardelab-simbolo-blanco.svg" : "/brand/vardelab-simbolo-negro.svg"}
-                  alt=""
-                  aria-hidden
-                  className="pointer-events-none absolute -right-10 top-1/2 h-[130%] w-auto -translate-y-1/2 opacity-[0.08] lg:-right-16"
-                />
-                <div className="relative flex w-full flex-col justify-between">
-                  <div aria-hidden className="h-1" />
-                  <div className="relative min-h-44 max-w-3xl lg:min-h-56">
-                    <AnimatePresence mode="wait" initial={false}>
-                      <motion.div
-                        key={activeIndex}
-                        className="absolute inset-x-0 top-0"
-                        initial={{ opacity: 0, y: 18 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -18 }}
-                        transition={{ duration: 0.38, ease: "easeOut" }}
-                      >
-                        <h3 className="max-w-2xl text-4xl font-semibold leading-[0.98] tracking-[-0.045em] lg:text-7xl" style={{ color: activePalette.foreground }}>
-                          {activeItem.titulo}
-                        </h3>
-                        <p className="mt-6 max-w-xl text-base leading-relaxed lg:text-lg" style={{ color: activePalette.muted }}>
-                          {activeItem.texto}
-                        </p>
-                      </motion.div>
-                    </AnimatePresence>
-                  </div>
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.div
-                      key={`mark-${activeIndex}`}
-                      className="pointer-events-none absolute right-4 top-1/2 hidden -translate-y-1/2 lg:block"
-                      initial={{ opacity: 0, scale: 0.86, rotate: -8 }}
-                      animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                      exit={{ opacity: 0, scale: 1.08, rotate: 8 }}
-                      transition={{ duration: 0.45, ease: "easeOut" }}
-                    >
-                      <PrincipleMark index={activeIndex} color={activePalette.foreground} />
-                    </motion.div>
-                  </AnimatePresence>
-                  <div className="flex items-end justify-between gap-8 border-t pt-5" style={{ borderColor: activePalette.border }}>
-                    <AnimatePresence mode="wait" initial={false}>
-                      <motion.p
-                        key={`practice-${activeIndex}`}
-                        className="max-w-xl flex-1 text-sm leading-relaxed"
-                        style={{ color: activePalette.muted }}
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -8 }}
-                        transition={{ duration: 0.3, ease: "easeOut" }}
-                      >
-                        {activeItem.practica}
-                      </motion.p>
-                    </AnimatePresence>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between text-xs text-muted">
-              <span>Desplázate para explorar</span>
-              <div className="flex items-center gap-2" aria-label={`Principio ${activeIndex + 1} de ${items.length}`}>
-                {items.map((item, index) => (
-                  <span
-                    key={item.titulo}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${index === activeIndex ? "w-10 bg-electric" : "w-1.5 bg-ink/15"}`}
+                <div aria-hidden className={`${styles.background} ${tonos[escena]}`}>
+                  <Image
+                    src={`/brand/vardelab-simbolo-${escena === "alcance" ? "blanco" : "negro"}.svg`}
+                    width={228}
+                    height={240}
+                    alt=""
+                    className="absolute top-1/2 -right-12 hidden h-[135%] w-auto -translate-y-1/2 opacity-[0.07] md:block"
                   />
-                ))}
-              </div>
-            </div>
+                </div>
+                <div className={`relative ${escena === "alcance" ? "text-white" : "text-ink"}`}>
+                  <h3 className="text-2xl leading-[1.08] font-semibold tracking-tight text-balance md:text-3xl lg:text-5xl">
+                    {titulo}
+                  </h3>
+                  <p className="mt-4 max-w-md text-base leading-relaxed text-pretty opacity-85 lg:text-lg">
+                    {texto}
+                  </p>
+                </div>
+                <figure className="relative w-full max-w-sm justify-self-center">
+                  <div className="rounded-2xl bg-white p-4 text-sm text-ink shadow-[0_12px_34px_-18px_rgba(13,37,59,0.3)] sm:p-5 lg:p-6">
+                    <Escena tipo={escena} />
+                  </div>
+                  <figcaption className={`mt-3 text-center text-xs ${escena === "alcance" ? "text-white/80" : "text-ink/75"}`}>
+                    Proyecto de ejemplo
+                  </figcaption>
+                </figure>
+              </article>
+            ))}
+          </div>
+          <div
+            className="flex justify-center md:col-start-2 md:row-start-1 md:gap-4"
+            role="group"
+            aria-label="Explorar la experiencia"
+          >
+            {items.map(({ escena, etiqueta }, index) => (
+              <button
+                type="button"
+                key={escena}
+                aria-label={etiqueta}
+                aria-controls={`experiencia-${escena}`}
+                aria-current={active === index ? "true" : undefined}
+                onClick={() => goTo(index)}
+                className="group grid h-11 min-w-9 cursor-pointer place-items-center rounded-sm text-sm font-medium text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-electric aria-current:text-ink"
+              >
+                <span className="hidden border-b-2 border-transparent py-1 group-aria-current:border-electric md:block">
+                  {etiqueta}
+                </span>
+                <span className="h-2 w-2 rounded-full bg-ink/40 transition-[width,background-color] group-aria-current:w-6 group-aria-current:bg-electric motion-reduce:transition-none md:hidden" />
+              </button>
+            ))}
           </div>
         </div>
-      </section>
-
-      <section
-        className="px-5 py-14 text-ink md:hidden"
-        style={{
-          background: "linear-gradient(to bottom, #f7f8f4 0%, #f7f8f4 calc(100% - 120px), #ffffff 100%)",
-        }}
-      >
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-electric">La experiencia Vardelab</p>
-        <h2 className="mt-4 text-3xl font-bold leading-tight tracking-[-0.04em]">
-          Aprender haciendo, <span className="text-muted">con un marco claro.</span>
-        </h2>
-        <div className="mt-8 space-y-3">
-          {items.map((item, index) => (
-            <article
-              key={item.titulo}
-              className="rounded-2xl border p-5"
-              style={{
-                backgroundColor: PALETTES[index % PALETTES.length].background,
-                borderColor: PALETTES[index % PALETTES.length].border,
-                color: PALETTES[index % PALETTES.length].foreground,
-              }}
-            >
-              <h3 className="mt-10 text-3xl font-semibold leading-none tracking-[-0.04em]">{item.titulo}</h3>
-              <p className="mt-4 text-sm leading-relaxed" style={{ color: PALETTES[index % PALETTES.length].muted }}>{item.texto}</p>
-              <p className="mt-8 border-t pt-4 text-xs leading-relaxed" style={{ borderColor: PALETTES[index % PALETTES.length].border, color: PALETTES[index % PALETTES.length].muted }}>{item.practica}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

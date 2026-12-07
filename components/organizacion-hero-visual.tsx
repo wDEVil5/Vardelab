@@ -30,7 +30,7 @@ export function OrganizacionHeroVisual() {
 
   return (
     <div
-      className="relative mx-auto mb-4 min-h-128 w-full max-w-lg lg:mb-10"
+      className="relative mx-auto mb-4 min-h-128 w-full max-w-lg lg:mb-10 xl:max-w-xl"
       role="img"
       aria-label="Ejemplos de necesidades concretas que se convierten en microproyectos con alcance, plazo y entregable."
     >

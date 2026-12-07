@@ -32,7 +32,7 @@ export function EstudianteHeroVacio() {
 
   return (
     <div
-      className="relative mx-auto mb-4 min-h-128 w-full max-w-lg lg:mb-10"
+      className="relative mx-auto mb-4 min-h-128 w-full max-w-lg lg:mb-10 xl:max-w-xl"
       role="img"
       aria-label="Ejemplos del tipo de desafío que vas a poder encontrar en Vardelab."
     >

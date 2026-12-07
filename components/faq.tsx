@@ -4,15 +4,14 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Acordeón de preguntas frecuentes (una abierta a la vez). El contenido
- * se expande con una fila de grid y un fundido; el espacio inferior vive
- * dentro de la fila para evitar animar el padding del contenedor.
+ * Solo la fila cambia de altura. El fundido se aplica al párrafo, que
+ * conserva su tamaño mientras la fila lo va descubriendo.
  */
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
   const [abierta, setAbierta] = useState<number | null>(null);
 
   return (
-    <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-white">
+    <div className="divide-y divide-border overflow-clip rounded-2xl border border-border bg-white">
       {items.map((item, i) => {
         const open = abierta === i;
         return (
@@ -27,21 +26,29 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
               <span
                 aria-hidden
                 className={cn(
-                  "shrink-0 text-xl leading-none text-muted transition-transform duration-300",
-                  open ? "rotate-45 text-electric" : "rotate-0",
+                  "grid size-5 shrink-0 place-items-center text-xl leading-none transition-transform duration-300 motion-reduce:transition-none",
+                  open ? "rotate-45 text-electric" : "text-muted",
                 )}
               >
                 +
               </span>
             </button>
             <div
+              aria-hidden={!open}
               className={cn(
-                "grid px-6 transition-[grid-template-rows,opacity] duration-400 ease-out motion-reduce:transition-none",
-                open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                "grid px-6 transition-[grid-template-rows] duration-300 ease-in-out motion-reduce:transition-none md:duration-400 md:ease-out",
+                open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
               )}
             >
-              <div className="min-h-0 overflow-hidden">
-                <p className="pb-5 text-sm leading-relaxed text-muted">{item.a}</p>
+              <div className="min-h-0 overflow-clip">
+                <p
+                  className={cn(
+                    "pb-5 text-sm leading-[1.375rem] text-muted transition-opacity duration-200 motion-reduce:transition-none md:leading-relaxed md:duration-400",
+                    open ? "opacity-100 motion-safe:max-md:delay-75" : "opacity-0",
+                  )}
+                >
+                  {item.a}
+                </p>
               </div>
             </div>
           </div>

@@ -12,19 +12,20 @@
  * ---------------------------------------------------------------------------
  * Cómo agregar un ejemplo nuevo
  * ---------------------------------------------------------------------------
- * 1. Copiá un objeto de `CATALOGO_NECESIDADES` y cambiale `id` (kebab-case único).
- * 2. Completá `ejemplo` (titulo / texto / entregable) — se muestra en DesafiosExplorer.
+ * 1. Copia un objeto de `CATALOGO_NECESIDADES` y cámbiale el `id` (kebab-case único).
+ * 2. Completa `ejemplo` (titulo / area / texto / entregable / plazo / equipo /
+ *    modalidad) — se muestra como ficha en DesafiosExplorer.
  * 3. Si también debe rotar en el hero:
- *    - poné `enHero: true`
- *    - completá `hero.titulo` (corto), `plazo`, `modalidad`
- *    - elegí un `grafico` de `GRAFICOS_HERO` (abajo)
- * 4. Si solo va al listado de ejemplos, dejá `enHero: false` y omití `hero`.
+ *    - pon `enHero: true`
+ *    - completa `hero.titulo` (corto); plazo y modalidad salen de `ejemplo`
+ *    - elige un `grafico` de `GRAFICOS_HERO` (abajo)
+ * 4. Si solo va al listado de ejemplos, deja `enHero: false` y omite `hero`.
  * 5. No hace falta tocar el componente visual: autoplay, dots y fade leen el array.
  *
  * Cómo agregar un gráfico nuevo para el hero
  * ---------------------------------------------------------------------------
- * 1. Sumá el id a `GRAFICOS_HERO` en este archivo.
- * 2. Implementalo en `components/organizacion-hero-grafico.tsx` (mapa `GRAFICOS`).
+ * 1. Suma el id a `GRAFICOS_HERO` en este archivo.
+ * 2. Impleméntalo en `components/organizacion-hero-grafico.tsx` (mapa `GRAFICOS`).
  * 3. Referencialo desde `hero.grafico` en el ítem del catálogo.
  */
 
@@ -41,8 +42,14 @@ export type GraficoHeroId = (typeof GRAFICOS_HERO)[number];
 
 export type EjemploOrganizacion = {
   titulo: string;
+  /** Área de trabajo, encabeza la ficha (ej. "Datos"). */
+  area: string;
   texto: string;
   entregable: string;
+  plazo: string;
+  /** Rango de estudiantes, dentro del 1–5 que promete la página. */
+  equipo: string;
+  modalidad: string;
 };
 
 export type NecesidadHero = {
@@ -60,10 +67,10 @@ type EntradaCatalogo = {
   /** Copy de la sección de ejemplos (DesafiosExplorer). */
   ejemplo: EjemploOrganizacion;
   /**
-   * Datos de la ficha del hero. Obligatorio cuando `enHero` es true.
+   * Datos propios de la ficha del hero. Obligatorio cuando `enHero` es true.
    * El título del hero puede ser más corto/directo que `ejemplo.titulo`.
    */
-  hero?: Omit<NecesidadHero, "id">;
+  hero?: Pick<NecesidadHero, "titulo" | "grafico">;
 };
 
 /**
@@ -75,14 +82,16 @@ export const CATALOGO_NECESIDADES = [
     enHero: true,
     ejemplo: {
       titulo: "Visualizar datos operativos",
+      area: "Datos",
       texto: "Crear un dashboard inicial para identificar oportunidades.",
       entregable:
         "Un tablero con los indicadores clave y una guía breve de lectura.",
+      plazo: "5–6 semanas",
+      equipo: "2–3 estudiantes",
+      modalidad: "Remoto / híbrido",
     },
     hero: {
       titulo: "Dashboard con indicadores operativos",
-      plazo: "5–6 semanas",
-      modalidad: "Remoto / híbrido",
       grafico: "barras",
     },
   },
@@ -91,14 +100,16 @@ export const CATALOGO_NECESIDADES = [
     enHero: true,
     ejemplo: {
       titulo: "Entender la experiencia de clientes",
+      area: "Investigación",
       texto: "Investigar puntos de fricción y proponer mejoras.",
       entregable:
         "Un mapa de fricciones priorizado con recomendaciones accionables.",
+      plazo: "4–5 semanas",
+      equipo: "2–4 estudiantes",
+      modalidad: "Remoto",
     },
     hero: {
       titulo: "Mapa de fricciones de clientes",
-      plazo: "4–5 semanas",
-      modalidad: "Remoto",
       grafico: "nodos",
     },
   },
@@ -107,13 +118,15 @@ export const CATALOGO_NECESIDADES = [
     enHero: true,
     ejemplo: {
       titulo: "Diseñar un prototipo digital",
+      area: "Diseño",
       texto: "Convertir una idea en un flujo o interfaz inicial.",
       entregable: "Un flujo navegable o wireframes de las pantallas principales.",
+      plazo: "3–5 semanas",
+      equipo: "2–3 estudiantes",
+      modalidad: "Remoto / híbrido",
     },
     hero: {
       titulo: "Prototipo de un flujo digital",
-      plazo: "3–5 semanas",
-      modalidad: "Remoto / híbrido",
       grafico: "pantallas",
     },
   },
@@ -122,14 +135,16 @@ export const CATALOGO_NECESIDADES = [
     enHero: true,
     ejemplo: {
       titulo: "Ordenar un proceso",
+      area: "Procesos",
       texto: "Mapear tareas, detectar problemas y proponer una mejora.",
       entregable:
         "Un diagrama del proceso actual y una propuesta de mejora concreta.",
+      plazo: "4–5 semanas",
+      equipo: "1–3 estudiantes",
+      modalidad: "Híbrido",
     },
     hero: {
       titulo: "Ordenar un proceso interno",
-      plazo: "4–5 semanas",
-      modalidad: "Híbrido",
       grafico: "pasos",
     },
   },
@@ -138,13 +153,15 @@ export const CATALOGO_NECESIDADES = [
     enHero: true,
     ejemplo: {
       titulo: "Crear una estrategia de contenido",
+      area: "Comunicación",
       texto: "Definir una base de comunicación para una iniciativa.",
       entregable: "Un plan base con temas, formatos y un calendario inicial.",
+      plazo: "3–4 semanas",
+      equipo: "1–2 estudiantes",
+      modalidad: "Remoto",
     },
     hero: {
       titulo: "Plan base de contenidos",
-      plazo: "3–4 semanas",
-      modalidad: "Remoto",
       grafico: "bloques",
     },
   },
@@ -153,8 +170,12 @@ export const CATALOGO_NECESIDADES = [
     enHero: false,
     ejemplo: {
       titulo: "Transformar información en decisiones",
+      area: "Análisis",
       texto: "Organizar datos y presentar hallazgos accionables.",
       entregable: "Un informe con hallazgos y próximos pasos sugeridos.",
+      plazo: "3–4 semanas",
+      equipo: "1–3 estudiantes",
+      modalidad: "Remoto",
     },
   },
 ] as const satisfies readonly EntradaCatalogo[];
@@ -172,8 +193,8 @@ export const NECESIDADES_HERO: readonly NecesidadHero[] = CATALOGO_NECESIDADES.f
           {
             id: n.id,
             titulo: n.hero.titulo,
-            plazo: n.hero.plazo,
-            modalidad: n.hero.modalidad,
+            plazo: n.ejemplo.plazo,
+            modalidad: n.ejemplo.modalidad,
             grafico: n.hero.grafico,
           },
         ]
