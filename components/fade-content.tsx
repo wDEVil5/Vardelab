@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 /**
  * Adaptación del Fade Content de React Bits
  * (https://reactbits.dev/animations/fade-content): el bloque entra con
- * opacidad + blur leve al aparecer en viewport. Sin GSAP — usa motion —
- * y respeta prefers-reduced-motion.
+ * opacidad + blur leve al aparecer en viewport. Sin GSAP — usa motion.
+ * Reduced-motion se resuelve en CSS (motion-reduce:) para que el HTML del
+ * servidor y el del cliente coincidan al hidratar.
  */
 export function FadeContent({
   children,
@@ -25,7 +26,6 @@ export function FadeContent({
   delay?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -47,18 +47,13 @@ export function FadeContent({
     return () => obs.disconnect();
   }, []);
 
-  if (reduceMotion) {
-    return (
-      <div ref={ref} className={className}>
-        {children}
-      </div>
-    );
-  }
-
   return (
     <motion.div
       ref={ref}
-      className={cn(className)}
+      className={cn(
+        "motion-reduce:transform-none! motion-reduce:opacity-100! motion-reduce:filter-none!",
+        className,
+      )}
       initial={{
         opacity: 0,
         filter: blur ? "blur(4px)" : "blur(0px)",

@@ -30,7 +30,7 @@ import { esAptoSinExperiencia } from "@/features/projects/roles";
  * vaciar el catálogo.
  */
 
-const MODALIDAD_LABEL: Record<string, string> = {
+export const MODALIDAD_LABEL: Record<string, string> = {
   remoto: "Remoto",
   presencial: "Presencial",
   hibrido: "Híbrido",
