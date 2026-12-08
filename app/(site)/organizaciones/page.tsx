@@ -415,11 +415,11 @@ export default function OrganizacionesPage() {
         <section className="mx-auto w-full max-w-5xl px-5 pb-16 sm:px-6 sm:pb-28">
           <Reveal>
             <div className="flex flex-col items-center gap-8 rounded-3xl border border-electric/20 bg-electric/5 p-8 sm:p-12">
-              <div className="w-full max-w-2xl">
-                <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              <div className="w-full max-w-2xl text-center">
+                <h2 className="text-balance text-2xl font-bold tracking-tight text-ink sm:text-3xl">
                   No necesitas tener el desafío resuelto.
                 </h2>
-                <p className="mt-4 max-w-xl text-muted">
+                <p className="mx-auto mt-4 max-w-xl text-pretty text-muted">
                   Cuéntanos la necesidad tal como la tienes hoy, aunque sea una idea
                   suelta. En esta etapa piloto te acompañamos a acotarla en un desafío
                   concreto antes de publicarlo, sin costo y sin compromiso.

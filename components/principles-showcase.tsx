@@ -229,7 +229,7 @@ export function PrinciplesShowcase({ items }: { items: PrincipleShowcaseItem[] }
                   <div className="rounded-2xl bg-white p-4 text-sm text-ink shadow-[0_12px_34px_-18px_rgba(13,37,59,0.3)] sm:p-5 lg:p-6">
                     <Escena tipo={escena} />
                   </div>
-                  <figcaption className={`mt-3 text-center text-xs ${escena === "alcance" ? "text-white/80" : "text-ink/75"}`}>
+                  <figcaption className={`mt-3 text-center text-[0.6875rem] ${escena === "alcance" ? "text-white/80" : "text-ink/75"}`}>
                     Proyecto de ejemplo
                   </figcaption>
                 </figure>

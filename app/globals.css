@@ -101,7 +101,7 @@ body {
 /* El segundo tramo limita el sticky al primer pantallazo. El margen lo
    compensa para que la sección siguiente suba sin alargar la página. */
 @supports (animation-timeline: scroll(root)) and (animation-range: 0px 80svh) {
-  @media (min-height: 34rem) and (prefers-reduced-motion: no-preference) {
+  @media (min-width: 48rem) and (min-height: 34rem) and (prefers-reduced-motion: no-preference) {
     .hero-depth {
       --recorrido: 90svh;
       display: grid;
@@ -120,11 +120,8 @@ body {
       animation-range: 0px var(--recorrido);
     }
 
-    /* En móvil los botones quedan al pie del hero: el fundido no debe taparlos. */
-    @media (min-width: 48rem) {
-      .hero-depth + section::before {
-        height: clamp(5rem, 13svh, 9rem);
-      }
+    .hero-depth + section::before {
+      height: clamp(5rem, 13svh, 9rem);
     }
   }
 }
