@@ -18,6 +18,10 @@ import { getPublishedProjects } from "@/features/projects/queries";
 import { ProjectCard } from "@/features/projects/components/project-card";
 import { HeroOpenProjects } from "@/features/projects/components/hero-open-projects";
 import { EstudianteHeroVacio } from "@/components/estudiante-hero-visual";
+import { HaloMovil, TITULO_HERO } from "@/components/hero-movil";
+import { HeroMazoMovil, type CartaMazo } from "@/components/hero-mazo-movil";
+import { MODALIDAD_LABEL } from "@/features/projects/components/project-card";
+import { NECESIDADES_HERO } from "@/features/organizations/necesidades-ejemplo";
 import { cuposRestantesProyecto } from "@/features/projects/roles";
 
 export const metadata: Metadata = {
@@ -48,6 +52,32 @@ export default async function Home() {
   const heroAbiertos = publicados
     .filter((p) => cuposRestantesProyecto(p) > 0)
     .slice(0, 3);
+  // Mazo del hero móvil: los mismos proyectos abiertos; sin ninguno, ejemplos.
+  const cartasHero: CartaMazo[] =
+    heroAbiertos.length > 0
+      ? heroAbiertos.map((p) => {
+          const cupos = cuposRestantesProyecto(p);
+          return {
+            id: p.id,
+            etiqueta: `Abierto · ${cupos} ${cupos === 1 ? "cupo" : "cupos"}`,
+            estado: true,
+            titulo: p.titulo,
+            subtitulo: p.resumen ?? p.organization?.nombre,
+            meta: [
+              p.resumen ? p.organization?.nombre : null,
+              p.duracion_semanas ? `${p.duracion_semanas} semanas` : null,
+              p.modalidad ? (MODALIDAD_LABEL[p.modalidad] ?? p.modalidad) : null,
+            ]
+              .filter(Boolean)
+              .join(" · "),
+          };
+        })
+      : NECESIDADES_HERO.map((n) => ({
+          id: n.id,
+          etiqueta: "Ejemplo de desafío",
+          titulo: n.titulo,
+          meta: `${n.plazo} · ${n.modalidad}`,
+        }));
 
   return (
     <>
@@ -58,22 +88,31 @@ export default async function Home() {
           cupo abierto (tilt en desktop; sin tilt en mobile). */}
       {/* Ocupa toda la primera pantalla (alto visible menos el header sticky
           de 3.5rem), igual que el hero de /organizaciones. */}
-      <section className="relative mx-auto flex w-full max-w-7xl items-center px-5 py-8 sm:px-6 sm:py-16 md:min-h-[calc(100svh-3.5rem)] lg:px-10">
-        {/* Móvil: solo mensaje + CTA (la ficha rotativa satura el primer pantallazo).
-            md+: copy izquierda, card derecha. Los proyectos siguen abajo en el grid. */}
-        <div className="grid w-full items-center gap-8 md:grid-cols-[1.05fr_1fr] md:gap-10 lg:gap-16">
+      <section className="hero-depth">
+        <div className="relative mx-auto flex min-h-[calc(100svh-3.5rem)] w-full max-w-7xl items-stretch px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[6svh] sm:px-6 sm:py-16 md:items-center lg:px-10">
+          <HaloMovil />
+          {/* Móvil: solo mensaje + CTA (la ficha rotativa satura el primer pantallazo).
+              md+: copy izquierda, card derecha. Los proyectos siguen abajo en el grid. */}
+          <div className="grid w-full items-stretch gap-8 md:grid-cols-[1.05fr_1fr] md:items-center md:gap-10 lg:gap-16">
             <div className="flex animate-rise flex-col items-start gap-5 sm:gap-8">
-              <span className="text-xs font-semibold uppercase tracking-wide text-electric sm:text-sm">
+              <span className="hidden text-xs font-semibold uppercase tracking-wide text-electric sm:text-sm md:inline">
                 Para estudiantes
               </span>
-              <h1 className="text-balance text-[1.85rem] font-bold leading-[1.15] tracking-tight text-ink sm:text-4xl sm:leading-tight md:text-5xl lg:text-6xl lg:font-semibold lg:leading-[1.04] lg:tracking-[-0.025em] xl:text-[4rem]">
-                Desafíos reales. Talento que se demuestra.
+              <h1 className={TITULO_HERO}>
+                Desafíos reales.{" "}
+                <span className="block text-ink/55 md:inline md:text-ink">
+                  Talento que se demuestra.
+                </span>
               </h1>
-              <p className="max-w-xl text-pretty text-base text-muted sm:text-lg sm:leading-relaxed md:text-xl">
+              <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted md:text-xl">
                 Empieza con un microdesafío acotado: practica colaborar y llega
                 a tu práctica o primer trabajo con más seguridad.
               </p>
-              <div className="flex w-full flex-col items-start gap-4">
+              <HeroMazoMovil
+                cartas={cartasHero}
+                etiqueta="Ejemplos de proyectos abiertos en Vardelab."
+              />
+              <div className="mt-auto flex w-full flex-col items-start gap-4 pt-2 md:mt-0 md:pt-0">
                 <Link
                   href="/proyectos"
                   className={cn(
@@ -109,11 +148,12 @@ export default async function Home() {
               )}
             </div>
           </div>
+        </div>
       </section>
 
       {/* 3 · TU PANEL (muestra el producto real, no solo lo describe) */}
-      <section className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-6 sm:py-14">
-        <Reveal>
+      <section className="bg-white">
+        <Reveal className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-6 sm:py-14">
           <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[linear-gradient(135deg,#0d1b2e_0%,#0a1420_100%)] py-8 text-white sm:py-10 md:py-14">
             <div className="grid items-center gap-8 md:grid-cols-[1fr_1.15fr] md:gap-10">
               <div className="px-6 sm:px-10 md:pr-6">

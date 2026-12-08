@@ -80,6 +80,68 @@ body {
   }
 }
 
+/* La sección entrante parte del mismo blanco del hero y recupera su fondo. */
+.hero-depth + section {
+  position: relative;
+  background-image: linear-gradient(to bottom, var(--background), transparent 9rem);
+}
+
+/* Sin el efecto, solo cubre el halo decorativo en el margen inferior del hero. */
+.hero-depth + section::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(100% - 1px);
+  height: 2rem;
+  pointer-events: none;
+  background: var(--background);
+  mask-image: linear-gradient(to bottom, transparent, #0002 22%, #000e 78%, #000);
+}
+
+/* El segundo tramo limita el sticky al primer pantallazo. El margen lo
+   compensa para que la sección siguiente suba sin alargar la página. */
+@supports (animation-timeline: scroll(root)) and (animation-range: 0px 80svh) {
+  @media (min-height: 34rem) and (prefers-reduced-motion: no-preference) {
+    .hero-depth {
+      --recorrido: 90svh;
+      display: grid;
+      grid-template-rows: auto var(--recorrido);
+      margin-bottom: calc(-1 * var(--recorrido));
+      position: relative;
+      z-index: -1;
+    }
+
+    /* El foco de teclado debe poder volver a los enlaces bajo la sección entrante. */
+    .hero-depth:not(:has(:focus-visible)) > div {
+      position: sticky;
+      top: calc(3.5rem + 2px); /* h-14 del menú y sus dos bordes */
+      animation: hero-depth linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px var(--recorrido);
+    }
+
+    /* En móvil los botones quedan al pie del hero: el fundido no debe taparlos. */
+    @media (min-width: 48rem) {
+      .hero-depth + section::before {
+        height: clamp(5rem, 13svh, 9rem);
+      }
+    }
+  }
+}
+
+@keyframes hero-depth {
+  from {
+    transform: none;
+    opacity: 1;
+    filter: none;
+  }
+  to {
+    transform: scale(0.96);
+    opacity: 0;
+    filter: blur(3px);
+    pointer-events: none;
+  }
+}
 
 /* Fundido suave para las transiciones del carrusel de auth. */
 @keyframes fade-in {
@@ -95,47 +157,6 @@ body {
 
 .animate-fade-in {
   animation: fade-in 400ms ease-out both;
-}
-
-/* "De difuso a claro" ligado al scroll (/organizaciones): una palabra se
-   enfoca y una línea de pasos avanza mientras su sección entra en pantalla.
-   Mejora progresiva: sin soporte de scroll-driven animations, o con
-   movimiento reducido, queda todo estático y nítido. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .scroll-enfoca {
-      animation: scroll-enfoca linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 40%;
-    }
-
-    .scroll-avanza {
-      transform-origin: left;
-      animation: scroll-avanza linear both;
-      animation-timeline: view();
-      animation-range: entry 40% cover 55%;
-    }
-  }
-}
-
-@keyframes scroll-enfoca {
-  from {
-    filter: blur(8px);
-    opacity: 0.35;
-  }
-  to {
-    filter: blur(0);
-    opacity: 1;
-  }
-}
-
-@keyframes scroll-avanza {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
 }
 
 /* Parpadeo del aro de "acción pendiente" (p. ej. confirmar/cancelar en

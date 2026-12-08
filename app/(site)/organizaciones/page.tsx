@@ -10,7 +10,13 @@ import { RevealFooter } from "@/components/reveal-footer";
 import { DesafiosExplorer } from "@/components/desafios-explorer";
 import { ProcessStack, type ProcesoPaso } from "@/components/process-stack";
 import { OrganizacionHeroVisual } from "@/components/organizacion-hero-visual";
-import { EJEMPLOS_ORGANIZACION } from "@/features/organizations/necesidades-ejemplo";
+import { HaloMovil, TITULO_HERO } from "@/components/hero-movil";
+import { ProjectWalkthrough } from "@/features/organizations/components/project-walkthrough";
+import {
+  CATALOGO_NECESIDADES,
+  EJEMPLOS_ORGANIZACION,
+} from "@/features/organizations/necesidades-ejemplo";
+import { HeroMazoMovil } from "@/components/hero-mazo-movil";
 import { ConfidenceGrid } from "@/features/organizations/components/confidence-grid";
 
 export const metadata: Metadata = {
@@ -38,121 +44,73 @@ export default function OrganizacionesPage() {
         {/* 1 · HERO */}
         {/* Ocupa toda la primera pantalla (alto visible menos el header sticky
             de 3.5rem), con el contenido centrado verticalmente. */}
-        <section className="mx-auto flex w-full max-w-7xl items-center px-5 py-8 sm:px-6 sm:py-16 md:min-h-[calc(100svh-3.5rem)] lg:px-10">
-          <div className="grid w-full items-center gap-8 md:grid-cols-[1.05fr_1fr] md:gap-10 lg:gap-16">
-            {/* Sin etiqueta "Para organizaciones": el menú ya la marca como
-                página activa. */}
-            <div className="flex animate-rise flex-col items-start gap-6 sm:gap-8">
-              <h1 className="text-balance text-[1.85rem] font-bold leading-[1.15] tracking-tight text-ink sm:text-4xl sm:leading-tight md:text-5xl lg:text-6xl lg:font-semibold lg:leading-[1.04] lg:tracking-[-0.025em] xl:text-[4rem]">
-                Ese proyecto pendiente{" "}
-                <span className="block text-ink/55">puede avanzar.</span>
-              </h1>
-              <p className="max-w-lg text-pretty text-base text-muted sm:text-lg sm:leading-relaxed md:text-xl">
-                Lo convertimos en un microproyecto acotado, con estudiantes y
-                seguimiento de principio a fin.
-              </p>
-              <div className="flex w-full flex-col items-start gap-4">
-                {/* Mobile: apilados a todo el ancho; desde sm, lado a lado. */}
-                <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
-                  <Link
-                    href="/contacto"
-                    className={cn(
-                      buttonClasses({ variant: "primary" }),
-                      "group h-12 w-full justify-center gap-2 px-6 text-base sm:w-auto",
-                    )}
-                  >
-                    Cuéntanos tu necesidad
-                    <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
-                      →
-                    </span>
-                  </Link>
-                  <Link
-                    href="/proyectos"
-                    className={cn(buttonClasses({ variant: "outline" }), "h-12 w-full justify-center px-6 text-base sm:w-auto")}
-                  >
-                    Ver ejemplos
-                  </Link>
+        <section className="hero-depth">
+          <div className="relative mx-auto flex min-h-[calc(100svh-3.5rem)] w-full max-w-7xl items-stretch px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[6svh] sm:px-6 sm:py-16 md:items-center lg:px-10">
+            <HaloMovil />
+            <div className="grid w-full items-stretch gap-8 md:grid-cols-[1.05fr_1fr] md:items-center md:gap-10 lg:gap-16">
+              {/* Sin etiqueta "Para organizaciones": el menú ya la marca como
+                  página activa. */}
+              <div className="flex animate-rise flex-col items-start gap-6 sm:gap-8">
+                <h1 className={TITULO_HERO}>
+                  Ese proyecto pendiente{" "}
+                  <span className="block text-ink/55">puede avanzar.</span>
+                </h1>
+                <p className="max-w-lg text-pretty text-lg leading-relaxed text-muted md:text-xl">
+                  Lo convertimos en un microproyecto acotado, con estudiantes y
+                  seguimiento de principio a fin.
+                </p>
+                <HeroMazoMovil
+                  cartas={CATALOGO_NECESIDADES.flatMap((n) =>
+                    "hero" in n
+                      ? [
+                          {
+                            id: n.id,
+                            etiqueta: "Microproyecto",
+                            titulo: n.hero.titulo,
+                            subtitulo: n.ejemplo.entregable,
+                            meta: `${n.ejemplo.plazo} · ${n.ejemplo.modalidad}`,
+                          },
+                        ]
+                      : [],
+                  )}
+                  etiqueta="Ejemplos de necesidades convertidas en microproyectos."
+                />
+                <div className="mt-auto flex w-full flex-col items-start gap-4 pt-2 md:mt-0 md:pt-0">
+                  {/* Mobile: apilados a todo el ancho; desde sm, lado a lado. */}
+                  <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+                    <Link
+                      href="/contacto"
+                      className={cn(
+                        buttonClasses({ variant: "primary" }),
+                        "group h-12 w-full justify-center gap-2 px-6 text-base sm:w-auto",
+                      )}
+                    >
+                      Cuéntanos tu necesidad
+                      <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
+                        →
+                      </span>
+                    </Link>
+                    <Link
+                      href="/proyectos"
+                      className={cn(buttonClasses({ variant: "outline" }), "h-12 w-full justify-center px-6 text-base sm:w-auto")}
+                    >
+                      Ver ejemplos
+                    </Link>
+                  </div>
                 </div>
-                <p className="text-sm text-muted">Piloto sin costo · Sin compromiso</p>
+              </div>
+
+              {/* Composición pasiva: ficha de desafío + chips flotantes.
+                  Inspirada en firstjob.me (capa central + flotantes), adaptada
+                  a Vardelab. */}
+              <div className="animate-rise hidden md:block" style={{ animationDelay: "150ms" }}>
+                <OrganizacionHeroVisual />
               </div>
             </div>
-
-            {/* Composición pasiva: ficha de desafío + chips flotantes.
-                Inspirada en firstjob.me (capa central + flotantes), adaptada
-                a Vardelab. Si no convence, volver a TransformacionHero. */}
-            <div className="animate-rise hidden md:block" style={{ animationDelay: "150ms" }}>
-              <OrganizacionHeroVisual />
-            </div>
-            {/* Mobile: la composición flotante pierde legibilidad; se mantiene
-                la transformación en bloques, más clara en columna. */}
-            <div className="md:hidden">
-              <TransformacionHero />
-            </div>
           </div>
         </section>
 
-        {/* 2 · PROPUESTA DE VALOR — recorrido continuo, sin cards repetidas */}
-        <section className="bg-surface">
-          <div className="mx-auto w-full max-w-5xl px-5 py-10 sm:px-6 sm:py-16">
-            <FadeContent>
-              <h2 className="max-w-2xl text-balance text-2xl font-bold tracking-tight text-ink sm:text-3xl md:text-4xl">
-                De una necesidad{" "}
-                {/* Se enfoca al entrar en pantalla: el título demuestra lo que dice. */}
-                <span className="scroll-enfoca inline-block">difusa</span> a un
-                microproyecto claro.
-              </h2>
-              <p className="mt-3 max-w-xl text-pretty text-muted">
-                Para organizaciones, pymes, fundaciones e instituciones con retos
-                acotados que necesitan una primera solución o una entrega concreta.
-              </p>
-            </FadeContent>
-
-            {/* Los tres pasos sobre una línea que avanza con el scroll y termina
-                en el resultado (verde, mismo código que el recorrido de
-                estudiantes más abajo). */}
-            <ol className="relative mt-14 grid gap-10 md:grid-cols-3 md:gap-12">
-              {/* De centro del 1.er punto a centro del 3.º (gap de 3rem ×2). */}
-              <span
-                aria-hidden
-                className="absolute left-3 right-[calc((100%-6rem)/3-0.75rem)] top-3 hidden h-px md:block"
-              >
-                <span className="scroll-avanza block h-full bg-linear-to-r from-ink/20 via-electric to-sprout" />
-              </span>
-              {PROPUESTA.map((item, i) => {
-                const ultimo = i === PROPUESTA.length - 1;
-                return (
-                  <li key={item.titulo}>
-                    <FadeContent delay={0.06 * i}>
-                      <span
-                        aria-hidden
-                        className={cn(
-                          "flex size-6 items-center justify-center rounded-full border text-xs font-semibold",
-                          ultimo ? "border-sprout bg-sprout text-white" : "border-ink/20 bg-surface text-ink",
-                        )}
-                      >
-                        {ultimo ? (
-                          <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M5 12.5l4.5 4.5L19 7.5" />
-                          </svg>
-                        ) : (
-                          i + 1
-                        )}
-                      </span>
-                      {/* 2 líneas reservadas en desktop: un título más corto no
-                          desalinea el párrafo respecto de las otras columnas. */}
-                      <h3 className="mt-6 text-balance text-lg font-semibold tracking-tight text-ink md:min-h-[2lh]">
-                        {item.titulo}
-                      </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-muted">
-                        {item.texto}
-                      </p>
-                    </FadeContent>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        </section>
+        <ProjectWalkthrough />
 
         {/* 3 · QUÉ TIPO DE DESAFÍOS FUNCIONAN */}
         <section className="mx-auto w-full max-w-5xl px-5 py-10 sm:px-6 sm:py-20">
@@ -497,114 +455,6 @@ export default function OrganizacionesPage() {
     </>
   );
 }
-
-/**
- * Composición del hero: tres bloques conectados (antes → desafío → resultado)
- * que muestran cómo una necesidad difusa se transforma en un proyecto acotado.
- */
-function TransformacionHero() {
-  return (
-    <div className="relative">
-      {/* Halo ambiental que respira detrás de la composición (decorativo). */}
-      <div className="pointer-events-none absolute -inset-8 -z-10" aria-hidden>
-        <div className="animate-breathe absolute right-2 top-2 size-40 rounded-full bg-electric/25 blur-3xl" />
-        <div
-          className="animate-breathe absolute bottom-2 left-2 size-40 rounded-full bg-sprout/25 blur-3xl"
-          style={{ animationDelay: "-3.5s" }}
-        />
-      </div>
-
-      <div className="flex flex-col gap-0">
-        {TRANSFORMACION.map((bloque, i) => (
-          <div key={bloque.etiqueta}>
-            {/* Entrada escalonada: los bloques "arman" la transformación en
-                secuencia (respeta reduced-motion). */}
-            <div
-              className={cn(
-                "animate-rise rounded-2xl border p-5",
-                bloque.destacado
-                  ? "border-2 border-electric/40 bg-electric/10 shadow-[0_6px_20px_-8px_rgba(56,103,255,0.35)]"
-                  : "border-border bg-white shadow-[0_4px_16px_-8px_rgba(13,37,59,0.18)]",
-              )}
-              style={{ animationDelay: `${250 + i * 250}ms` }}
-            >
-              <span
-                className={cn(
-                  "text-xs font-bold uppercase tracking-wide",
-                  bloque.destacado ? "text-electric" : "text-ink/70",
-                )}
-              >
-                {bloque.etiqueta}
-              </span>
-              <p className="mt-1.5 text-sm font-medium leading-relaxed text-ink">
-                {bloque.texto}
-              </p>
-            </div>
-
-            {/* Conector con pulso de luz que fluye hacia abajo. La línea entra
-                con su tarjeta (`animate-rise`) y el pulso recién arranca cuando
-                toda la composición terminó de entrar, encadenado como un relevo. */}
-            {i < TRANSFORMACION.length - 1 && (
-              <div
-                className="animate-rise flex justify-center py-2"
-                style={{ animationDelay: `${500 + i * 250}ms` }}
-                aria-hidden
-              >
-                <div className="relative h-6 w-px bg-border">
-                  <span
-                    className="animate-flow-down absolute left-1/2 top-0 size-1.5 rounded-full bg-electric shadow-[0_0_8px_2px_rgba(56,103,255,0.6)]"
-                    style={{ animationDelay: `${1600 + i * 1000}ms` }}
-                  />
-                </div>
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// Hero · transformación de una necesidad en un proyecto.
-const TRANSFORMACION = [
-  {
-    etiqueta: "Antes",
-    texto: "Tengo datos, pero no logro convertirlos en decisiones.",
-    destacado: false,
-  },
-  {
-    etiqueta: "Desafío",
-    texto: "Crear un dashboard inicial con indicadores operativos.",
-    destacado: true,
-  },
-  {
-    etiqueta: "Resultado",
-    texto:
-      "Una visualización para detectar mermas y priorizar acciones.",
-    destacado: false,
-  },
-];
-
-// Propuesta de valor: tres pasos sobre una línea de avance, sin iconos.
-const PROPUESTA = [
-  {
-    titulo: "Define un desafío que se pueda hacer",
-    texto:
-      "Convierte una necesidad concreta en un proyecto con objetivo, alcance, roles, habilidades y resultado esperado.",
-  },
-  {
-    titulo: "Acompaña el avance sin perder el hilo",
-    texto:
-      "Revisa postulaciones, hitos, entregas y validaciones en un solo lugar, con claridad durante todo el proceso.",
-  },
-  {
-    titulo: "Cierra con un resultado que sirve",
-    texto:
-      "Termina con un entregable concreto: prototipo, análisis, propuesta o proceso documentado, alineado con la necesidad inicial.",
-  },
-];
-
-// Ejemplos: ver `features/organizations/necesidades-ejemplo.ts`
 
 // Impacto en estudiantes: conciencia para la org (sin vender certificado).
 const IMPACTO_ESTUDIANTES = [
