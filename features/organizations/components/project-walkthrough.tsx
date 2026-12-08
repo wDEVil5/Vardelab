@@ -78,7 +78,7 @@ export function ProjectWalkthrough() {
             className="h-auto w-full"
           />
           <div className="p-5 sm:p-7">
-            <p className="text-xs font-medium text-muted">Ejemplo de microproyecto</p>
+            <p className="text-[0.6875rem] font-medium text-muted">Ejemplo de microproyecto</p>
             <h3 className="mt-1 text-xl font-semibold tracking-tight text-ink sm:text-2xl">
               Mapa de senderos
             </h3>

@@ -124,7 +124,7 @@ export default async function Home() {
                 </Link>
                 <Link
                   href="/organizaciones"
-                  className="group inline-flex items-center gap-1 text-sm text-muted transition-colors hover:text-electric"
+                  className="group inline-flex items-center gap-1 self-center text-sm text-muted transition-colors hover:text-electric sm:self-auto"
                 >
                   ¿Eres organización, pyme o fundación?
                   <span className="transition-transform group-hover:translate-x-0.5">
@@ -317,7 +317,7 @@ export default async function Home() {
                 </div>
               </div>
             </div>
-            <figcaption className="mt-5 text-center text-sm text-muted">
+            <figcaption className="mt-5 text-center text-[0.6875rem] text-muted">
               Ejemplo de portafolio
             </figcaption>
           </figure>
