@@ -157,10 +157,7 @@ export default async function Home() {
           <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[linear-gradient(135deg,#0d1b2e_0%,#0a1420_100%)] py-8 text-white sm:py-10 md:py-14">
             <div className="grid items-center gap-8 md:grid-cols-[1fr_1.15fr] md:gap-10">
               <div className="px-6 sm:px-10 md:pr-6">
-                <span className="text-xs font-semibold uppercase tracking-wide text-electric sm:text-sm">
-                  Para estudiantes
-                </span>
-                <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+                <h2 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
                   Del primer desafío a la última entrega.
                 </h2>
                 <p className="mt-5 max-w-md text-base leading-relaxed text-white/70 sm:text-lg">
