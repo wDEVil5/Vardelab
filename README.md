@@ -68,6 +68,13 @@ Muchos estudiantes aprenden herramientas y conceptos, pero llegan a la práctica
 
 ## ⚙️ Cómo funciona
 
+El sitio tiene dos puntos de entrada:
+
+- **[Para estudiantes](https://vardelab.cl/):** la portada destaca proyectos con cupos disponibles. Si no hay ninguno, las tarjetas móviles muestran ejemplos; las oportunidades publicadas se consultan en el [catálogo de proyectos](https://vardelab.cl/proyectos).
+- **[Para organizaciones](https://vardelab.cl/organizaciones):** «Del problema al proyecto» ilustra el proceso con el ejemplo *Mapa de senderos*. Una organización que aún no tiene definido el alcance puede [contar su necesidad](https://vardelab.cl/contacto) antes de preparar la propuesta.
+
+En móvil, ambas portadas aprovechan la primera pantalla con tarjetas en abanico. Los botones de navegación son independientes de las tarjetas y estas dejan de rotar si el dispositivo tiene activada la opción de reducir movimiento.
+
 ```
 Patrocinador  ──▶  Moderación  ──▶  Publicación  ──▶  Postulaciones
    publica          (calidad)         (catálogo)        (estudiantes)
