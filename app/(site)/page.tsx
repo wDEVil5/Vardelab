@@ -110,7 +110,7 @@ export default async function Home() {
               </p>
               <HeroMazoMovil
                 cartas={cartasHero}
-                etiqueta="Ejemplos de proyectos abiertos en Vardelab."
+                etiqueta={`${heroAbiertos.length > 0 ? "Proyectos con cupos disponibles" : "Ejemplos de desafíos"}: ${cartasHero.map((carta) => carta.titulo).join("; ")}.`}
               />
               <div className="mt-auto flex w-full flex-col items-start gap-4 pt-2 md:mt-0 md:pt-0">
                 <Link
