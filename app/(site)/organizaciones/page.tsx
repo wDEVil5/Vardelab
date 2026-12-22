@@ -94,7 +94,7 @@ export default function OrganizacionesPage() {
                       href="/proyectos"
                       className={cn(buttonClasses({ variant: "outline" }), "h-12 w-full justify-center px-6 text-base sm:w-auto")}
                     >
-                      Ver ejemplos
+                      Ver catálogo de proyectos
                     </Link>
                   </div>
                 </div>
