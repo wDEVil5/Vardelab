@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 /**
@@ -14,6 +14,7 @@ export function CatalogSearch({ placeholder }: { placeholder?: string }) {
   const params = useSearchParams();
   const qActual = params.get("q") ?? "";
 
+  const inputRef = useRef<HTMLInputElement>(null);
   const [value, setValue] = useState(qActual);
 
   // Si la URL cambia por fuera (chips, "Limpiar filtros"), sincroniza el input.
@@ -42,19 +43,23 @@ export function CatalogSearch({ placeholder }: { placeholder?: string }) {
   return (
     <div className="relative">
       <input
+        ref={inputRef}
         type="search"
         value={value}
         onChange={(e) => setValue(e.target.value)}
         placeholder={placeholder}
         aria-label={placeholder ?? "Buscar proyectos"}
-        className="w-full rounded-lg border border-border bg-white px-4 py-3 pr-10 text-sm text-ink placeholder:text-muted focus:border-electric focus:outline-none"
+        className="w-full rounded-lg border border-border bg-white px-4 py-3 pr-12 text-sm text-ink placeholder:text-muted focus:border-electric focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
       />
       {value && (
         <button
           type="button"
-          onClick={() => setValue("")}
+          onClick={() => {
+            setValue("");
+            inputRef.current?.focus({ preventScroll: true });
+          }}
           aria-label="Limpiar búsqueda"
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink"
+          className="absolute right-0 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-lg text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-electric"
         >
           ✕
         </button>
