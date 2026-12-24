@@ -86,13 +86,15 @@ export default async function ProyectosPage({ searchParams }: PageProps) {
     return qs ? `/proyectos?${qs}` : "/proyectos";
   };
 
-  const chip = (activo: boolean) =>
-    cn(
+  const chip = (activo: boolean) => ({
+    "aria-current": activo,
+    className: cn(
       "shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-sm font-medium transition-colors",
       activo
         ? "bg-ink text-white"
         : "bg-electric/10 text-electric hover:bg-electric/20",
-    );
+    ),
+  });
 
   return (
     <>
@@ -112,12 +114,12 @@ export default async function ProyectosPage({ searchParams }: PageProps) {
           </div>
 
           {/* Chips de habilidad: "Todos" fijo y el resto en scroll horizontal. */}
-          <div className="mt-4">
+          <div role="group" aria-label="Filtrar por habilidad" className="mt-4">
             <ChipScroller
               pinned={
                 <Link
                   href={hrefCon({ skill: undefined })}
-                  className={chip(!filters.skill)}
+                  {...chip(!filters.skill)}
                 >
                   Todos
                 </Link>
@@ -127,7 +129,7 @@ export default async function ProyectosPage({ searchParams }: PageProps) {
                 <Link
                   key={s}
                   href={hrefCon({ skill: s })}
-                  className={chip(filters.skill === s)}
+                  {...chip(filters.skill === s)}
                 >
                   {s}
                 </Link>
@@ -136,12 +138,12 @@ export default async function ProyectosPage({ searchParams }: PageProps) {
           </div>
 
           {/* Chips de modalidad: "Cualquier modalidad" fijo y el resto en scroll. */}
-          <div className="mt-2">
+          <div role="group" aria-label="Filtrar por modalidad" className="mt-2">
             <ChipScroller
               pinned={
                 <Link
                   href={hrefCon({ modalidad: undefined })}
-                  className={chip(!filters.modalidad)}
+                  {...chip(!filters.modalidad)}
                 >
                   Cualquier modalidad
                 </Link>
@@ -151,7 +153,7 @@ export default async function ProyectosPage({ searchParams }: PageProps) {
                 <Link
                   key={m.value}
                   href={hrefCon({ modalidad: m.value })}
-                  className={chip(filters.modalidad === m.value)}
+                  {...chip(filters.modalidad === m.value)}
                 >
                   {m.label}
                 </Link>
@@ -161,7 +163,7 @@ export default async function ProyectosPage({ searchParams }: PageProps) {
 
           {/* Conteo + limpiar filtros */}
           <div className="mt-8 flex items-center justify-between gap-3">
-            <p className="text-lg font-semibold text-ink">
+            <p role="status" aria-atomic="true" className="text-lg font-semibold text-ink">
               {total} {total === 1 ? "oportunidad abierta" : "oportunidades abiertas"}
             </p>
             {filtrando && (
