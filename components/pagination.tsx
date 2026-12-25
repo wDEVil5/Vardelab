@@ -31,68 +31,78 @@ export function Pagination({
     (_, i) => inicio + i,
   );
 
+  const baseBoton =
+    "flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-sm font-medium @max-[36rem]:size-11";
   const boton = (activo: boolean) =>
     cn(
-      "flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-sm font-medium transition-colors",
+      baseBoton,
+      "transition-colors",
       activo
         ? "bg-ink text-white"
         : "text-ink hover:bg-electric/10",
     );
 
-  const botonDeshabilitado =
-    "flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-sm font-medium text-muted/50";
+  const botonDeshabilitado = cn(baseBoton, "text-muted/50");
+  const anterior = <>←<span className="ml-1 @max-[36rem]:hidden">Anterior</span></>;
+  const siguiente = <><span className="mr-1 @max-[36rem]:hidden">Siguiente</span>→</>;
 
   return (
     <nav
       aria-label={label}
-      className={cn("flex items-center justify-center gap-1", className ?? "mt-8")}
+      className={cn("@container flex items-center justify-center gap-1", className ?? "mt-8")}
     >
       {page > 1 ? (
         <Link href={hrefForPage(page - 1)} className={boton(false)} aria-label="Página anterior">
-          ← Anterior
+          {anterior}
         </Link>
       ) : (
         <span className={botonDeshabilitado} aria-hidden>
-          ← Anterior
+          {anterior}
         </span>
       )}
 
-      {inicio > 1 && (
-        <>
-          <Link href={hrefForPage(1)} className={boton(false)}>
-            1
-          </Link>
-          {inicio > 2 && <span className="px-1 text-muted">…</span>}
-        </>
-      )}
+      <span aria-current="page" className="px-3 text-sm font-medium tabular-nums text-ink @min-[36rem]:hidden">
+        Página {page} de {totalPages}
+      </span>
 
-      {numeros.map((n) => (
-        <Link
-          key={n}
-          href={hrefForPage(n)}
-          className={boton(n === page)}
-          aria-current={n === page ? "page" : undefined}
-        >
-          {n}
-        </Link>
-      ))}
+      <div className="flex items-center gap-1 @max-[36rem]:hidden">
+        {inicio > 1 && (
+          <>
+            <Link href={hrefForPage(1)} className={boton(false)}>
+              1
+            </Link>
+            {inicio > 2 && <span className="px-1 text-muted">…</span>}
+          </>
+        )}
 
-      {fin < totalPages && (
-        <>
-          {fin < totalPages - 1 && <span className="px-1 text-muted">…</span>}
-          <Link href={hrefForPage(totalPages)} className={boton(false)}>
-            {totalPages}
+        {numeros.map((n) => (
+          <Link
+            key={n}
+            href={hrefForPage(n)}
+            className={boton(n === page)}
+            aria-current={n === page ? "page" : undefined}
+          >
+            {n}
           </Link>
-        </>
-      )}
+        ))}
+
+        {fin < totalPages && (
+          <>
+            {fin < totalPages - 1 && <span className="px-1 text-muted">…</span>}
+            <Link href={hrefForPage(totalPages)} className={boton(false)}>
+              {totalPages}
+            </Link>
+          </>
+        )}
+      </div>
 
       {page < totalPages ? (
         <Link href={hrefForPage(page + 1)} className={boton(false)} aria-label="Página siguiente">
-          Siguiente →
+          {siguiente}
         </Link>
       ) : (
         <span className={botonDeshabilitado} aria-hidden>
-          Siguiente →
+          {siguiente}
         </span>
       )}
     </nav>
