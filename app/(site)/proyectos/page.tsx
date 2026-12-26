@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import {
+  CATALOG_PAGE_SIZE,
   getCatalogSkillFacets,
   getPublishedProjectsPage,
 } from "@/features/projects/queries";
@@ -54,14 +56,7 @@ export default async function ProyectosPage({ searchParams }: PageProps) {
     skill: rawParams.skill,
     modalidad: rawParams.modalidad,
   };
-  const page = Math.max(1, Number.parseInt(rawParams.page ?? "1", 10) || 1);
-
-  const [skills, { projects, total, pageSize }] = await Promise.all([
-    getCatalogSkillFacets(),
-    getPublishedProjectsPage(page, filters),
-  ]);
-
-  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const page = Number(rawParams.page ?? 1);
   const filtrando = Boolean(filters.q || filters.skill || filters.modalidad);
 
   // Arma un href de /proyectos conservando el resto de filtros y alternando
@@ -85,6 +80,20 @@ export default async function ProyectosPage({ searchParams }: PageProps) {
     const qs = sp.toString();
     return qs ? `/proyectos?${qs}` : "/proyectos";
   };
+
+  // El offset de search_published_projects es un entero de 32 bits.
+  if (!Number.isInteger(page) || page < 1 || (page - 1) * CATALOG_PAGE_SIZE > 2_147_483_647) {
+    redirect(hrefForPage(1));
+  }
+
+  const [skills, { projects, total, pageSize }] = await Promise.all([
+    getCatalogSkillFacets(),
+    getPublishedProjectsPage(page, filters),
+  ]);
+
+  // Un enlace guardado puede quedar fuera de rango al cerrarse proyectos.
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  if (page > totalPages) redirect(hrefForPage(totalPages));
 
   const chip = (activo: boolean) => ({
     "aria-current": activo,
