@@ -35,14 +35,16 @@ const MODALIDADES: { value: string; label: string }[] = [
   { value: "hibrido", label: "Híbrido" },
 ];
 
+type Parametro = string | string[] | undefined;
 type PageProps = {
-  searchParams: Promise<{
-    q?: string;
-    skill?: string;
-    modalidad?: string;
-    page?: string;
-  }>;
+  searchParams: Promise<Partial<Record<keyof ProjectFilters | "page", Parametro>>>;
 };
+
+// Next entrega un arreglo para claves repetidas. Usamos el primer valor
+// igual que URLSearchParams.get() en el buscador del catálogo.
+function primero(valor: Parametro) {
+  return Array.isArray(valor) ? valor[0] : valor;
+}
 
 /**
  * P-02 · Catálogo público de proyectos, con búsqueda, filtros y paginación
@@ -51,12 +53,13 @@ type PageProps = {
  */
 export default async function ProyectosPage({ searchParams }: PageProps) {
   const rawParams = await searchParams;
+  const modalidad = primero(rawParams.modalidad);
   const filters: ProjectFilters = {
-    q: rawParams.q,
-    skill: rawParams.skill,
-    modalidad: rawParams.modalidad,
+    q: primero(rawParams.q),
+    skill: primero(rawParams.skill),
+    modalidad: MODALIDADES.find((m) => m.value === modalidad)?.value,
   };
-  const page = Number(rawParams.page ?? 1);
+  const page = Number(primero(rawParams.page) ?? 1);
   const filtrando = Boolean(filters.q || filters.skill || filters.modalidad);
 
   // Arma un href de /proyectos conservando el resto de filtros y alternando
@@ -84,6 +87,13 @@ export default async function ProyectosPage({ searchParams }: PageProps) {
   // El offset de search_published_projects es un entero de 32 bits.
   if (!Number.isInteger(page) || page < 1 || (page - 1) * CATALOG_PAGE_SIZE > 2_147_483_647) {
     redirect(hrefForPage(1));
+  }
+
+  if (
+    modalidad !== filters.modalidad ||
+    [rawParams.q, rawParams.skill, rawParams.modalidad, rawParams.page].some(Array.isArray)
+  ) {
+    redirect(hrefForPage(page));
   }
 
   const [skills, { projects, total, pageSize }] = await Promise.all([
