@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { catalogSearch, type CatalogParams } from "@/features/projects/catalog-search-params";
 import { OrgLogo } from "@/components/ui/org-logo";
 import { VerifiedBadge } from "@/components/ui/verified-badge";
 import {
@@ -20,7 +21,7 @@ import { ActionSuccess } from "@/components/ui/action-success";
 
 type PageProps = {
   params: Promise<{ id: string }>;
-  searchParams?: Promise<{ postulado?: string }>;
+  searchParams?: Promise<CatalogParams & { postulado?: string }>;
 };
 
 export async function generateMetadata({
@@ -46,6 +47,7 @@ export async function generateMetadata({
 export default async function ProyectoPage({ params, searchParams }: PageProps) {
   const { id } = await params;
   const query = await searchParams;
+  const search = catalogSearch(query);
   const project = await getPublishedProjectById(id);
 
   if (!project) notFound();
@@ -104,7 +106,7 @@ export default async function ProyectoPage({ params, searchParams }: PageProps) 
       <main className="relative z-10 md:mb-(--footer-h,0px) min-h-[calc(100dvh-3.5rem)] flex-1 bg-white md:shadow-[0_8px_24px_-16px_rgba(13,37,59,0.12)]">
         <div className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-6 sm:py-10">
           <Link
-            href="/proyectos"
+            href={`/proyectos${search}`}
             className="group inline-flex items-center gap-1 text-sm text-muted transition-colors hover:text-electric"
           >
             <span
@@ -300,7 +302,7 @@ export default async function ProyectoPage({ params, searchParams }: PageProps) 
               </div>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {similares.map((p) => (
-                  <ProjectCard key={p.id} project={p} />
+                  <ProjectCard key={p.id} project={p} catalogSearch={search} />
                 ))}
               </div>
             </section>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { catalogSearch, type CatalogParams } from "@/features/projects/catalog-search-params";
 import {
   CATALOG_PAGE_SIZE,
   getCatalogSkillFacets,
@@ -37,7 +38,7 @@ const MODALIDADES: { value: string; label: string }[] = [
 
 type Parametro = string | string[] | undefined;
 type PageProps = {
-  searchParams: Promise<Partial<Record<keyof ProjectFilters | "page", Parametro>>>;
+  searchParams: Promise<CatalogParams>;
 };
 
 // Next entrega un arreglo para claves repetidas. Usamos el primer valor
@@ -64,25 +65,11 @@ export default async function ProyectosPage({ searchParams }: PageProps) {
 
   // Arma un href de /proyectos conservando el resto de filtros y alternando
   // uno — cambiar cualquier filtro vuelve a la página 1.
-  const hrefCon = (cambios: Partial<ProjectFilters>) => {
-    const merged = { ...filters, ...cambios };
-    const sp = new URLSearchParams();
-    if (merged.q) sp.set("q", merged.q);
-    if (merged.skill) sp.set("skill", merged.skill);
-    if (merged.modalidad) sp.set("modalidad", merged.modalidad);
-    const qs = sp.toString();
-    return qs ? `/proyectos?${qs}` : "/proyectos";
-  };
+  const hrefCon = (cambios: Partial<ProjectFilters>) =>
+    `/proyectos${catalogSearch({ ...filters, ...cambios })}`;
 
-  const hrefForPage = (n: number) => {
-    const sp = new URLSearchParams();
-    if (filters.q) sp.set("q", filters.q);
-    if (filters.skill) sp.set("skill", filters.skill);
-    if (filters.modalidad) sp.set("modalidad", filters.modalidad);
-    if (n > 1) sp.set("page", String(n));
-    const qs = sp.toString();
-    return qs ? `/proyectos?${qs}` : "/proyectos";
-  };
+  const hrefForPage = (n: number) =>
+    `/proyectos${catalogSearch({ ...filters, page: String(n) })}`;
 
   // El offset de search_published_projects es un entero de 32 bits.
   if (!Number.isInteger(page) || page < 1 || (page - 1) * CATALOG_PAGE_SIZE > 2_147_483_647) {
@@ -104,6 +91,7 @@ export default async function ProyectosPage({ searchParams }: PageProps) {
   // Un enlace guardado puede quedar fuera de rango al cerrarse proyectos.
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
   if (page > totalPages) redirect(hrefForPage(totalPages));
+  const search = catalogSearch({ ...filters, page: String(page) });
 
   const chip = (activo: boolean) => ({
     "aria-current": activo,
@@ -229,7 +217,7 @@ export default async function ProyectosPage({ searchParams }: PageProps) {
             <>
               <section className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {projects.map((project) => (
-                  <ProjectCard key={project.id} project={project} />
+                  <ProjectCard key={project.id} project={project} catalogSearch={search} />
                 ))}
               </section>
               <Pagination

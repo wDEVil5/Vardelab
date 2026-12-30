@@ -38,16 +38,19 @@ export const MODALIDAD_LABEL: Record<string, string> = {
 
 export function ProjectCard({
   project,
+  catalogSearch = "",
   variant = "catalog",
   compact = false,
   className,
 }: {
   project: ProjectCardData;
+  catalogSearch?: string;
   variant?: "catalog" | "hero";
   /** Solo con `variant="hero"`: para el marco chico de `TiltedProjectCard`. */
   compact?: boolean;
   className?: string;
 }) {
+  const projectHref = `/proyectos/${project.id}${catalogSearch}`;
   const org = project.organization;
   const roles = project.roles ?? [];
 
@@ -144,7 +147,7 @@ export function ProjectCard({
           </p>
         ) : (
           <Link
-            href={`/proyectos/${project.id}`}
+            href={projectHref}
             className="line-clamp-2 font-semibold leading-snug text-ink transition-colors hover:text-electric"
           >
             {project.titulo}
@@ -189,7 +192,7 @@ export function ProjectCard({
 
       {variant === "catalog" ? (
         <Link
-          href={`/proyectos/${project.id}`}
+          href={projectHref}
           className={cn(
             buttonClasses({ variant: "primary" }),
             "group mt-auto inline-flex w-full items-center justify-center gap-1",
@@ -210,7 +213,7 @@ export function ProjectCard({
   if (variant === "hero") {
     return (
       <Link
-        href={`/proyectos/${project.id}`}
+        href={projectHref}
         className={cn(
           "group flex h-full flex-col rounded-lg border border-border bg-white transition-colors hover:border-electric/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric/40",
           compact ? "gap-2 p-4" : "gap-3 p-6",
