@@ -32,11 +32,13 @@ type Role = ProjectDetail["roles"][number];
 export function RoleCard({
   rol,
   projectId,
+  catalogSearch = "",
   miPostulacion,
   estaAutenticado,
 }: {
   rol: Role;
   projectId: string;
+  catalogSearch?: string;
   miPostulacion: MyProjectApplication | null;
   estaAutenticado: boolean;
 }) {
@@ -51,7 +53,7 @@ export function RoleCard({
   const horas =
     rol.horas_semanales != null ? `~${rol.horas_semanales} h/semana` : null;
   const apto = esAptoSinExperiencia(skills);
-  const postularPath = `/proyectos/${projectId}/postular/${rol.id}`;
+  const postularPath = `/proyectos/${projectId}/postular/${rol.id}${catalogSearch}`;
   // Sin sesión, el link va directo a /ingresar?next=... por <Link> — mismo
   // camino que ya funciona bien con el modal (interceptado desde "el
   // frente"). Si en cambio se deja pasar por /postular, que redirige

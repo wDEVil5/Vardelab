@@ -7,6 +7,7 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { sendEmailToUser } from "@/features/notifications/email";
 import { getCurrentUser, requireUser } from "@/features/auth/queries";
+import { catalogSearchParams } from "@/features/projects/catalog-search-params";
 
 /**
  * Acciones de postulación (Server Actions).
@@ -150,7 +151,11 @@ export async function applyToRole(
   }
 
   revalidatePath(`/proyectos/${projectId}`);
-  redirect(`/proyectos/${projectId}?postulado=1`);
+  const search = catalogSearchParams(
+    new URLSearchParams(String(formData.get("catalogSearch") ?? "")),
+  );
+  search.set("postulado", "1");
+  redirect(`/proyectos/${projectId}?${search}`);
 }
 
 /**

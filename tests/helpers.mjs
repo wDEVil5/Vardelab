@@ -148,8 +148,11 @@ export function load(relativePath, {
     // `File`/`FormData`: algunas acciones hacen `archivo instanceof File`. El
     // contexto del vm no hereda los globals de Node, así que sin esto ese
     // chequeo revienta con "File is not defined" en vez de evaluar bien.
-    File, FormData,
+    File, FormData, URLSearchParams,
     require(name) {
+      if (name === '@/features/projects/catalog-search-params') {
+        return load('features/projects/catalog-search-params.ts').exports;
+      }
       if (name === 'next/cache') return { revalidatePath: (path) => paths.push(path) };
       if (name === 'next/navigation') return { redirect: (to) => { throw new RedirectSignal(to); } };
       if (name === 'next/server') return { after: (fn) => { fn(); } };
