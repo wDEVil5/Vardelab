@@ -162,7 +162,7 @@ export default async function ProyectoPage({ params, searchParams }: PageProps) 
                   Ver mis postulaciones
                 </Link>
                 <Link
-                  href="/proyectos"
+                  href={`/proyectos${search}`}
                   className="inline-flex min-h-10 items-center justify-center rounded-md px-4 text-sm font-medium text-electric transition-colors hover:bg-electric/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
                 >
                   Seguir explorando proyectos →
@@ -214,6 +214,7 @@ export default async function ProyectoPage({ params, searchParams }: PageProps) 
                         key={rol.id}
                         rol={rol}
                         projectId={project.id}
+                        catalogSearch={search}
                         miPostulacion={miPostulacion}
                         estaAutenticado={Boolean(user)}
                       />

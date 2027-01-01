@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonClasses } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { getRoleForApplication } from "@/features/projects/queries";
+import { catalogSearch, type CatalogParams } from "@/features/projects/catalog-search-params";
 import { getCurrentUser } from "@/features/auth/queries";
 import { getMyActiveApplicationInProject } from "@/features/applications/queries";
 import { ApplyForm } from "@/features/applications/components/apply-form";
@@ -27,16 +28,20 @@ const MODALIDAD_LABEL: Record<string, string> = {
 
 type PageProps = {
   params: Promise<{ id: string; rolId: string }>;
+  searchParams: Promise<CatalogParams>;
 };
 
 /** E-03 · Postulación a un rol. Requiere sesión. */
-export default async function PostularPage({ params }: PageProps) {
+export default async function PostularPage({ params, searchParams }: PageProps) {
   const { id, rolId } = await params;
+  const search = catalogSearch(await searchParams);
+  const projectHref = `/proyectos/${id}${search}`;
 
   // Guarda de autenticación: el flujo de postular es solo para usuarios con sesión.
   const user = await getCurrentUser();
   if (!user) {
-    redirect(`/ingresar?next=/proyectos/${id}/postular/${rolId}`);
+    const next = `/proyectos/${id}/postular/${rolId}${search}`;
+    redirect(`/ingresar?next=${encodeURIComponent(next)}`);
   }
 
   // Valida que el rol exista, sea de este proyecto y el proyecto esté publicado.
@@ -65,7 +70,7 @@ export default async function PostularPage({ params }: PageProps) {
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-10 lg:py-14">
       <Link
-        href={`/proyectos/${id}`}
+        href={projectHref}
         className="inline-flex items-center text-sm text-muted transition-colors hover:text-electric"
       >
         ← Volver al proyecto
@@ -120,7 +125,7 @@ export default async function PostularPage({ params }: PageProps) {
                 : "Tu postulación está registrada. Te avisaremos si hay novedades."}
             </p>
             <Link
-              href={`/proyectos/${id}`}
+              href={projectHref}
               className={cn(
                 "mt-4 inline-flex",
                 buttonClasses({ variant: "secondary", size: "sm" }),
@@ -137,7 +142,7 @@ export default async function PostularPage({ params }: PageProps) {
               proyecto siga disponible.
             </p>
             <Link
-              href={`/proyectos/${id}`}
+              href={projectHref}
               className={cn(
                 "mt-4 inline-flex",
                 buttonClasses({ variant: "secondary", size: "sm" }),
@@ -147,7 +152,7 @@ export default async function PostularPage({ params }: PageProps) {
             </Link>
           </div>
         ) : (
-          <ApplyForm projectId={id} roleId={rolId} />
+          <ApplyForm projectId={id} roleId={rolId} catalogSearch={search} />
         )}
         </section>
 

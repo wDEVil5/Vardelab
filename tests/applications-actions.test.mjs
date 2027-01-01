@@ -1,6 +1,23 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { load, form } from './helpers.mjs';
+import { load, form, expectRedirect } from './helpers.mjs';
+
+for (const [caso, search, destino] of [
+  ['sin filtros', '', '/proyectos/p1?postulado=1'],
+  ['con búsqueda y filtros', '?q=dise%C3%B1o+%26+datos&skill=C%2B%2B&modalidad=remoto&page=3',
+    '/proyectos/p1?q=dise%C3%B1o+%26+datos&skill=C%2B%2B&modalidad=remoto&page=3&postulado=1'],
+  ['con parámetros ajenos o repetidos', '?next=/otro&postulado=0&skill=CSS&skill=JS&page=1',
+    '/proyectos/p1?skill=CSS&postulado=1'],
+]) {
+  test(`postular ${caso} vuelve a la ficha con el contexto del catálogo`, async () => {
+    const { exports } = load('features/applications/actions.ts', {
+      currentUser: { id: 'u1', esEstudiante: true },
+      responses: Array.from({ length: 3 }, () => ({ data: null, error: null })),
+    });
+    const data = form({ projectId: 'p1', roleId: 'r1', mensaje: 'Me interesa', catalogSearch: search });
+    assert.equal(await expectRedirect(exports.applyToRole({}, data)), destino);
+  });
+}
 
 test('aceptar una postulación avisa por correo cuando la función atómica confirma "ok"', async () => {
   const { exports, paths, emailCalls } = load('features/applications/actions.ts', {

@@ -15,9 +15,11 @@ const INITIAL: ApplyState = {};
 export function ApplyForm({
   projectId,
   roleId,
+  catalogSearch,
 }: {
   projectId: string;
   roleId: string;
+  catalogSearch: string;
 }) {
   const [state, formAction] = useActionState(applyToRole, INITIAL);
 
@@ -25,6 +27,7 @@ export function ApplyForm({
     <form action={formAction} className="flex flex-col gap-4">
       <input type="hidden" name="projectId" value={projectId} />
       <input type="hidden" name="roleId" value={roleId} />
+      <input type="hidden" name="catalogSearch" value={catalogSearch} />
 
       <label className="flex flex-col gap-1.5">
         <span className="text-sm font-medium text-ink">Mensaje</span>
