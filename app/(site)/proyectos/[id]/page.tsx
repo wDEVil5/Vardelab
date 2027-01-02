@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { CATALOGO_HABILITADO } from "@/features/projects/config";
 import { catalogSearch, type CatalogParams } from "@/features/projects/catalog-search-params";
 import { OrgLogo } from "@/components/ui/org-logo";
 import { VerifiedBadge } from "@/components/ui/verified-badge";
@@ -27,6 +28,7 @@ type PageProps = {
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
+  if (!CATALOGO_HABILITADO) return { title: "Proyectos próximamente · Vardelab" };
   const { id } = await params;
   const project = await getPublishedProjectById(id);
   if (!project) return { title: "Proyecto no encontrado · Vardelab" };
@@ -45,6 +47,7 @@ export async function generateMetadata({
  * roles con ancho usable (no 1/3 forzado).
  */
 export default async function ProyectoPage({ params, searchParams }: PageProps) {
+  if (!CATALOGO_HABILITADO) redirect("/proyectos");
   const { id } = await params;
   const query = await searchParams;
   const search = catalogSearch(query);

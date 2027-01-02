@@ -15,6 +15,7 @@ import {
 import { SiteFooter } from "@/components/site-footer";
 import { RevealFooter } from "@/components/reveal-footer";
 import { getPublishedProjects } from "@/features/projects/queries";
+import { CATALOGO_HABILITADO } from "@/features/projects/config";
 import { ProjectCard } from "@/features/projects/components/project-card";
 import { HeroOpenProjects } from "@/features/projects/components/hero-open-projects";
 import { EstudianteHeroVacio } from "@/components/estudiante-hero-visual";
@@ -44,7 +45,7 @@ export default async function Home() {
   // Acotado a 30 (no el catálogo entero): esta página solo muestra hasta 6
   // destacados y hasta 3 con cupo abierto — traer los 6000+ del catálogo real
   // para descartar casi todo era el mismo anti-patrón ya resuelto en /proyectos.
-  const publicados = await getPublishedProjects(30);
+  const publicados = CATALOGO_HABILITADO ? await getPublishedProjects(30) : [];
   // Destacados: hasta 6 tarjetas (dos filas de 3 en desktop, `lg:grid-cols-3`),
   // consistentes con el catálogo (P-02).
   const destacados = publicados.slice(0, 6);

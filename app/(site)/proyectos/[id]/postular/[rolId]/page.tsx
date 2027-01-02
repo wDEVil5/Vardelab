@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { CATALOGO_HABILITADO } from "@/features/projects/config";
 import { Badge } from "@/components/ui/badge";
 import { buttonClasses } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -33,6 +34,7 @@ type PageProps = {
 
 /** E-03 · Postulación a un rol. Requiere sesión. */
 export default async function PostularPage({ params, searchParams }: PageProps) {
+  if (!CATALOGO_HABILITADO) redirect("/proyectos");
   const { id, rolId } = await params;
   const search = catalogSearch(await searchParams);
   const projectHref = `/proyectos/${id}${search}`;
