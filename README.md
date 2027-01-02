@@ -43,6 +43,7 @@ Convierte necesidades reales en microproyectos acotados y acompañados, para que
 - [Alcance del MVP](#-alcance-del-mvp)
 - [Arquitectura](#-arquitectura)
 - [Estructura del repositorio](#-estructura-del-repositorio)
+- [Cómo leer el código](#cómo-leer-el-código)
 - [Puesta en marcha](#-puesta-en-marcha)
 - [Documentación](#-documentación)
 - [Contribución](#-contribución)
@@ -189,11 +190,26 @@ vardelab/
 └── supabase/     # Migraciones y políticas
 ```
 
+## Cómo leer el código
+
+Empieza por una pantalla que conozcas y sigue sus importaciones. En Next.js, las carpetas entre paréntesis agrupan páginas sin cambiar sus URL. Por ejemplo, [la página del catálogo](app/%28site%29/proyectos/page.tsx) corresponde a `/proyectos`, no a `/site/proyectos`.
+
+| Si quieres entender… | Empieza aquí | Después revisa… |
+|---|---|---|
+| Cómo se muestra un proyecto | [Catálogo](app/%28site%29/proyectos/page.tsx) | [Tarjeta de proyecto](features/projects/components/project-card.tsx). También se usa en la portada y en proyectos similares. |
+| De dónde salen los resultados | [Consultas de proyectos](features/projects/queries.ts), función `getPublishedProjectsPage` | [Búsqueda en SQL](supabase/migrations/20260916140000_m78_busqueda_y_paginacion_real_del_catalogo.sql). La base filtra y pagina antes de devolver los resultados. |
+| Por qué cambia el menú según la cuenta | [Layout del panel](app/%28app%29/layout.tsx) | [Consulta del usuario actual](features/auth/queries.ts), función `getCurrentUser`. El panel comprueba la sesión y construye la navegación según el rol. |
+| Cómo se guarda una evidencia | [Acciones de portafolio](features/portfolio/actions.ts), función `addPortfolioItem` | [Reglas de pertenencia y divulgación](supabase/migrations/20260926010000_m102_portafolio_pertenencia_y_divulgacion.sql) y [pruebas de portafolio](tests/portfolio-actions.test.mjs). |
+
+En `features/`, los archivos `queries.ts` suelen leer datos y los `actions.ts` procesan cambios desde el servidor. Para entender un permiso, revisa también las [migraciones](supabase/migrations): una política de acceso por fila (RLS) puede impedir una operación aunque la interfaz muestre el botón.
+
+**Ejercicio:** busca `ProjectCard` en el repositorio. Compara las propiedades que recibe en la portada y en el catálogo. ¿Por qué el enlace de una tarjeta del catálogo puede conservar los filtros al volver?
+
 ---
 
 ## 🚀 Puesta en marcha
 
-Requisitos: **Node 20+**, **npm** y (para Supabase local) **Docker**.
+Requisitos: **Node.js 24** (la versión que usa [CI](.github/workflows/ci.yml)), **npm** y (para Supabase local) **Docker**.
 
 ```bash
 # 1. Instalar dependencias
