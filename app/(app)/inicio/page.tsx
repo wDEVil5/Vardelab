@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getCurrentUser } from "@/features/auth/queries";
 import { getStudentDashboard } from "@/features/dashboard/queries";
 import { getPublishedProjects } from "@/features/projects/queries";
+import { CATALOGO_HABILITADO } from "@/features/projects/config";
 import { ProjectCard } from "@/features/projects/components/project-card";
 import { PatrocinadorInicio } from "@/features/dashboard/components/patrocinador-inicio";
 import { ModeradorInicio } from "@/features/dashboard/components/moderador-inicio";
@@ -66,7 +67,8 @@ export default async function InicioPage() {
 
   // Recomendados solo cuando no hay proyecto activo (para no cargar de más).
   // `getPublishedProjects(30)`, no el catálogo entero: solo se muestran 3.
-  const recomendados = activo ? [] : (await getPublishedProjects(30)).slice(0, 3);
+  const recomendados =
+    activo || !CATALOGO_HABILITADO ? [] : (await getPublishedProjects(30)).slice(0, 3);
 
   return (
     <div className="mx-auto w-full max-w-5xl px-6 py-8 lg:py-10">
@@ -136,8 +138,9 @@ export default async function InicioPage() {
         <section className="mt-4 rounded-2xl border border-dashed border-border bg-white p-8">
           <p className="font-medium text-ink">Todavía no estás en un proyecto.</p>
           <p className="mt-1 text-sm text-muted">
-            Explora los desafíos abiertos y postula a un rol que encaje con lo que
-            sabes hacer.
+            {CATALOGO_HABILITADO
+              ? "Explora los desafíos abiertos y postula a un rol que encaje con lo que sabes hacer."
+              : "Pronto podrás explorar los primeros desafíos y elegir a qué rol postular."}
           </p>
           <Link
             href="/proyectos"

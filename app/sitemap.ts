@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { getPublishedProjects } from "@/features/projects/queries";
+import { CATALOGO_HABILITADO } from "@/features/projects/config";
 
 /**
  * `sitemap.xml` generado por Next. Reúne las rutas públicas estáticas y una
@@ -18,6 +19,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     { url: `${SITE_URL}/contacto`, changeFrequency: "yearly", priority: 0.3 },
   ];
+
+  if (!CATALOGO_HABILITADO) return estaticas;
 
   let proyectos: MetadataRoute.Sitemap = [];
   try {

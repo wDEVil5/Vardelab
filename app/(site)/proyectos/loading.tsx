@@ -1,4 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import { CATALOGO_HABILITADO } from "@/features/projects/config";
 
 /**
  * Estado de carga del catálogo (P-02). Reserva encabezado, buscador, chips y una
@@ -6,6 +7,8 @@ import { Skeleton } from "@/components/ui/skeleton";
  * tras el header del layout `(site)`; Next lo envuelve en Suspense.
  */
 export default function ProyectosLoading() {
+  if (!CATALOGO_HABILITADO) return null;
+
   return (
     <main
       className="min-h-[calc(100dvh-3.5rem)] bg-white"

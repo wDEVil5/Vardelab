@@ -1,4 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import { CATALOGO_HABILITADO } from "@/features/projects/config";
 
 /**
  * Estado de carga de la ficha de proyecto (P-03). Reserva encabezado, contenido
@@ -6,6 +7,8 @@ import { Skeleton } from "@/components/ui/skeleton";
  * renderiza tras el header del layout `(site)`; Next lo envuelve en Suspense.
  */
 export default function ProyectoLoading() {
+  if (!CATALOGO_HABILITADO) return null;
+
   return (
     <main className="relative z-10 md:mb-(--footer-h,0px) min-h-[calc(100dvh-3.5rem)] flex-1 bg-white" role="status" aria-label="Cargando el proyecto">
       <div className="mx-auto w-full max-w-6xl px-6 py-10">

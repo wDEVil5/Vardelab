@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { CATALOGO_HABILITADO } from "@/features/projects/config";
+import { ProyectosProximamente } from "@/features/projects/components/proyectos-proximamente";
 import { catalogSearch, type CatalogParams } from "@/features/projects/catalog-search-params";
 import {
   CATALOG_PAGE_SIZE,
@@ -17,16 +19,16 @@ import { cn } from "@/lib/utils";
 
 type ProjectFilters = { q?: string; skill?: string; modalidad?: string };
 
+const title = CATALOGO_HABILITADO ? "Proyectos · Vardelab" : "Proyectos próximamente · Vardelab";
+const description = CATALOGO_HABILITADO
+  ? "Catálogo de microproyectos reales publicados por organizaciones. Encuentra un rol y postula."
+  : "Pronto podrás explorar los primeros proyectos de Vardelab y postular a un rol.";
+
 export const metadata: Metadata = {
-  title: "Proyectos · Vardelab",
-  description:
-    "Catálogo de microproyectos reales publicados por organizaciones. Encuentra un rol y postula.",
+  title,
+  description,
   alternates: { canonical: "/proyectos" },
-  openGraph: {
-    title: "Proyectos · Vardelab",
-    description:
-      "Catálogo de microproyectos reales publicados por organizaciones. Encuentra un rol y postula.",
-  },
+  openGraph: { title, description },
 };
 
 // Modalidades disponibles como chips (enum project_modality).
@@ -53,6 +55,8 @@ function primero(valor: Parametro) {
  * (`getPublishedProjectsPage`), no trayendo el catálogo completo a memoria.
  */
 export default async function ProyectosPage({ searchParams }: PageProps) {
+  if (!CATALOGO_HABILITADO) return <ProyectosProximamente />;
+
   const rawParams = await searchParams;
   const modalidad = primero(rawParams.modalidad);
   const filters: ProjectFilters = {
